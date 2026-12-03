@@ -1,11 +1,6 @@
-/**
- * PLACEHOLDER: plazo de entrega en días hábiles todavía sin definir.
- * Cuando esté el dato, reemplazar por el número (y quitar el resaltado).
- */
+/** Plazo de entrega en días hábiles (usado en "Cómo trabajamos" y la FAQ). */
+export const DELIVERY_BUSINESS_DAYS = 4;
+
 export function DeliveryDaysPlaceholder() {
-  return (
-    <mark className="rounded bg-amber-200 px-1 font-semibold text-amber-900">
-      [X]
-    </mark>
-  );
+  return <>{DELIVERY_BUSINESS_DAYS}</>;
 }
