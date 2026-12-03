@@ -6,7 +6,6 @@ import FeaturesSection from "@/components/landing/FeaturesSection";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import ServicePricingSection from "@/components/landing/ServicePricingSection";
 import Footer from "@/components/landing/Footer";
-import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
 export default function HomePage() {
@@ -21,7 +20,6 @@ export default function HomePage() {
       <TestimonialsSection />
       <ServicePricingSection />
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 }

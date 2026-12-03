@@ -9,8 +9,6 @@ const included = [
   "Dominio y puesta en producción",
 ];
 
-const promoWhatsAppUrl = waHref(WA_MESSAGES.cupo);
-const customWhatsAppUrl = waHref(WA_MESSAGES.presupuesto);
 
 const ServicePricingSection = () => {
   return (
@@ -78,15 +76,11 @@ const ServicePricingSection = () => {
             </div>
 
             <Button
-              variant="whatsapp"
               size="lg"
               className="mt-6 h-12 w-full font-heading font-semibold"
               asChild
             >
-              <a href={promoWhatsAppUrl} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon className="h-5 w-5" title="" />
-                Reservá tu cupo por WhatsApp
-              </a>
+              <a href="#empezar">Reservá tu cupo</a>
             </Button>
 
             <p className="mt-3 text-center text-xs text-muted-foreground">
@@ -119,21 +113,17 @@ const ServicePricingSection = () => {
                 className="h-12 w-full"
                 asChild
               >
-                <a
-                  href={customWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <WhatsAppIcon className="h-5 w-5 text-whatsapp" title="" />
-                  Pedí tu presupuesto por WhatsApp
-                </a>
+                <a href="#empezar">Pedí tu presupuesto</a>
               </Button>
             </div>
           </article>
         </div>
 
         {/* Cierre */}
-        <div className="mx-auto mt-16 max-w-4xl rounded-3xl bg-primary px-6 py-10 text-center sm:px-10">
+        <div
+          id="empezar"
+          className="mx-auto mt-16 max-w-4xl scroll-mt-24 rounded-3xl bg-primary px-6 py-10 text-center sm:px-10"
+        >
           <h2 className="text-2xl font-bold text-primary-foreground md:text-3xl">
             ¿Arrancamos con tu alojamiento?
           </h2>

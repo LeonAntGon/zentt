@@ -8,7 +8,7 @@ import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
 
 export function AcmeHero() {
   return (
-    <div className="bg-white pt-16">
+    <div className="overflow-x-clip bg-white pt-16">
       <main className="relative container max-w-5xl mx-auto px-4">
         <section className="w-full py-12 md:py-20 lg:py-28">
           <motion.div

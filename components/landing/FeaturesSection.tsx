@@ -2,12 +2,10 @@
 
 import type { ReactNode } from "react";
 import { CalendarDays, Check, ChevronRight, Link2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { AirbnbIcon } from "@/components/icons/AirbnbIcon";
 import { BookingIcon } from "@/components/icons/BookingIcon";
 import { PublicSitePhoneMockup } from "@/components/landing/PublicSitePhoneMockup";
-import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
 import { formatCurrencyCompact } from "@/lib/planLimits";
 
 function InstagramGlyph({ className }: { className?: string }) {
@@ -194,7 +192,7 @@ const cards = [
 
 const FeaturesSection = () => {
   return (
-    <section id="funcionalidades" className="relative bg-card py-20 lg:py-28">
+    <section id="funcionalidades" className="relative overflow-x-clip bg-card py-20 lg:py-28">
       <div className="pointer-events-none absolute right-0 top-40 h-96 w-96 rounded-full bg-primary/[0.03] blur-3xl" />
       <div className="pointer-events-none absolute bottom-20 left-0 h-96 w-96 rounded-full bg-accent/[0.03] blur-3xl" />
 
@@ -260,24 +258,6 @@ const FeaturesSection = () => {
               </div>
             </article>
           ))}
-        </div>
-
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button
-            variant="whatsapp"
-            className="h-12 rounded-xl px-6 font-heading font-semibold"
-            size="lg"
-            asChild
-          >
-            <a
-              href={waHref(WA_MESSAGES.demo)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon className="h-5 w-5" title="" />
-              Pedí tu demo por WhatsApp
-            </a>
-          </Button>
         </div>
       </div>
     </section>

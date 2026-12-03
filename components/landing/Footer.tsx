@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
 
 const Footer = () => (
   <footer className="py-10 bg-card border-t border-border/50">
@@ -31,15 +29,6 @@ const Footer = () => (
           className="hover:text-foreground transition-colors"
         >
           Contacto
-        </a>
-        <a
-          href={waHref(WA_MESSAGES.demo)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-        >
-          <WhatsAppIcon className="h-5 w-5 text-whatsapp" title="" />
-          WhatsApp
         </a>
         <a
           href="https://www.instagram.com/somoszentt/"

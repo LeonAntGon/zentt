@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { ZenttLogo } from "@/components/landing/ZenttLogo";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
 
 const navLinks = [
   { label: "Clientes", href: "/#casos" },
@@ -14,8 +12,6 @@ const navLinks = [
   { label: "Precios", href: "/#precios" },
   { label: "Blog", href: "/blog" },
 ];
-
-const demoWhatsAppUrl = waHref(WA_MESSAGES.demo);
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,30 +42,12 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <a
-            href={demoWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Pedí tu demo por WhatsApp"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-sm transition-colors hover:bg-whatsapp/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2"
-          >
-            <WhatsAppIcon className="h-5 w-5" title="" />
-          </a>
           <Button variant="nav-ghost" size="sm" asChild>
             <Link href="/login">Iniciar Sesión</Link>
           </Button>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <a
-            href={demoWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Pedí tu demo por WhatsApp"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-sm transition-colors hover:bg-whatsapp/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2"
-          >
-            <WhatsAppIcon className="h-5 w-5" title="" />
-          </a>
           <button
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-foreground transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -95,21 +73,6 @@ export function Navbar() {
             </a>
           ))}
           <div className="flex flex-col gap-2 pt-2">
-            <Button
-              variant="whatsapp"
-              className="h-11 font-heading font-semibold"
-              asChild
-            >
-              <a
-                href={demoWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-              >
-                <WhatsAppIcon className="h-5 w-5" title="" />
-                Pedí tu demo por WhatsApp
-              </a>
-            </Button>
             <Button variant="outline" className="h-11" asChild>
               <Link href="/login">Iniciar Sesión</Link>
             </Button>
