@@ -136,6 +136,11 @@ export function SaasVideoShowcase() {
             )}
           />
 
+          {/* Etiqueta: el panel mostrado es de ejemplo */}
+          <span className="pointer-events-none absolute left-3 top-3 z-30 rounded-full bg-white/90 px-2.5 py-1 font-heading text-[11px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200 backdrop-blur-sm sm:left-4 sm:top-4">
+            Vista de ejemplo
+          </span>
+
           {/* Overlay de reproducción / pausa */}
           <AnimatePresence>
             {!isPlaying ? (

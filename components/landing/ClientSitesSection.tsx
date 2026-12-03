@@ -43,7 +43,7 @@ export function ClientSitesSection() {
             CASOS REALES
           </span>
           <h2 className="mb-4 text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl">
-            Alojamientos que ya tienen su web conmigo
+            Webs que ya hice
           </h2>
           <p className="text-lg text-muted-foreground">
             Páginas publicadas y funcionando. Entrá, miralas y sacate las dudas

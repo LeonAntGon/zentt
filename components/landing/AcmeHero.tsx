@@ -23,8 +23,10 @@ export function AcmeHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.5 }}
             >
-              Dejá de regalarle comisiones{" "}
-              <span className="text-primary">a Booking y Airbnb.</span>
+              Que te reserven directo,{" "}
+              <span className="text-primary">
+                sin perder consultas ni pagar comisiones.
+              </span>
             </motion.h1>
             <motion.p
               className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-xl"
@@ -32,9 +34,10 @@ export function AcmeHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
-              Te armo la página de reservas directas de tu alojamiento,
-              conectada a WhatsApp y lista para la temporada. Pago único. Vos no
-              tocás nada.
+              Te armo la página de reservas de tu alojamiento: el huésped ve
+              fechas y precios y te escribe por WhatsApp listo para reservar.
+              Lista antes de enero. Pago único, y pagás recién cuando está
+              terminada.
             </motion.p>
             <motion.div
               className="flex flex-col items-center gap-4 sm:flex-row"
