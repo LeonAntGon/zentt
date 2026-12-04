@@ -1,6 +1,13 @@
 import type { ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { DeliveryDaysPlaceholder } from "@/components/landing/DeliveryDaysPlaceholder";
+import { Reveal } from "@/components/landing/Reveal";
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -32,37 +39,40 @@ const faqs: { q: string; a: ReactNode }[] = [
 
 export function FaqSection() {
   return (
-    <section id="preguntas" className="scroll-mt-20 bg-white py-20 lg:py-28">
+    <section id="preguntas" className="scroll-mt-20 bg-[#F8FAFC] py-20 lg:py-28">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 font-heading text-xs font-semibold tracking-wide text-primary">
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <Badge variant="eyebrow" className="mb-4">
             FAQ
-          </span>
-          <h2 className="text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl">
+          </Badge>
+          <h2 className="text-3xl font-bold leading-tight text-[#0A2342] md:text-4xl lg:text-5xl">
             Preguntas frecuentes
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="mx-auto max-w-3xl space-y-3">
-          {faqs.map(({ q, a }) => (
-            <details
-              key={q}
-              className="group rounded-2xl border border-border/60 bg-background px-5 py-4 shadow-sm open:border-primary/30"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-                {q}
-                <ChevronDown
-                  size={18}
-                  className="shrink-0 text-primary transition-transform group-open:rotate-180"
-                  aria-hidden
-                />
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-                {a}
-              </p>
-            </details>
-          ))}
-        </div>
+        <Reveal className="mx-auto max-w-3xl">
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue="faq-0"
+            className="space-y-3"
+          >
+            {faqs.map(({ q, a }, i) => (
+              <AccordionItem
+                key={q}
+                value={`faq-${i}`}
+                className="rounded-2xl border border-slate-200 bg-white px-5 shadow-sm data-[state=open]:border-[#184E77]/40"
+              >
+                <AccordionTrigger className="min-h-14 font-heading text-base font-semibold text-[#0A2342] hover:no-underline [&>svg]:text-[#184E77]">
+                  {q}
+                </AccordionTrigger>
+                <AccordionContent className="text-[15px] leading-relaxed text-slate-800">
+                  {a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Reveal>
       </div>
     </section>
   );

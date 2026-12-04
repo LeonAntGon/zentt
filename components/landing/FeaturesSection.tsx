@@ -6,6 +6,8 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { AirbnbIcon } from "@/components/icons/AirbnbIcon";
 import { BookingIcon } from "@/components/icons/BookingIcon";
 import { PublicSitePhoneMockup } from "@/components/landing/PublicSitePhoneMockup";
+import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/landing/Reveal";
 import { formatCurrencyCompact } from "@/lib/planLimits";
 
 function InstagramGlyph({ className }: { className?: string }) {
@@ -44,11 +46,11 @@ function InquiryVisual() {
           </div>
           <p className="truncate text-sm font-bold text-slate-900">Camila R.</p>
         </div>
-        <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+        <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-600">
           WEB
         </span>
       </div>
-      <p className="mt-2 truncate text-xs text-slate-500">
+      <p className="mt-2 truncate text-xs text-slate-600">
         Alojamiento del Bosque · 12 oct – 14 oct · 3 noches
       </p>
       <p className="mt-1 truncate text-sm text-slate-600">
@@ -58,7 +60,7 @@ function InquiryVisual() {
         <p className="text-lg font-bold text-emerald-600">
           {formatCurrencyCompact(252000)}
         </p>
-        <p className="text-[11px] text-slate-400">hace 8 h</p>
+        <p className="text-[11px] text-slate-600">hace 8 h</p>
       </div>
       <div className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp text-sm font-bold text-whatsapp-foreground">
         <WhatsAppIcon className="h-5 w-5" />
@@ -82,7 +84,7 @@ function CalendarVisual() {
   return (
     <div className="mt-6 rounded-xl border border-slate-100 bg-slate-50 p-4">
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-600">
           Octubre
         </p>
         <div className="flex items-center gap-1.5">
@@ -94,7 +96,7 @@ function CalendarVisual() {
         {["L", "M", "X", "J", "V", "S", "D"].map((d) => (
           <span
             key={d}
-            className="text-center text-[8px] font-bold uppercase text-slate-400"
+            className="text-center text-[8px] font-bold uppercase text-slate-600"
           >
             {d}
           </span>
@@ -104,7 +106,7 @@ function CalendarVisual() {
             key={d.n}
             className={`flex h-8 items-center justify-center rounded-md text-[11px] font-semibold ${
               d.blocked
-                ? "bg-[repeating-linear-gradient(-45deg,theme(colors.slate.200),theme(colors.slate.200)_2px,theme(colors.slate.100)_2px,theme(colors.slate.100)_6px)] text-slate-400"
+                ? "bg-[repeating-linear-gradient(-45deg,theme(colors.slate.200),theme(colors.slate.200)_2px,theme(colors.slate.100)_2px,theme(colors.slate.100)_6px)] text-slate-600"
                 : "bg-white text-slate-700"
             }`}
           >
@@ -112,7 +114,7 @@ function CalendarVisual() {
           </span>
         ))}
       </div>
-      <p className="mt-3 text-[10px] text-slate-400">
+      <p className="mt-3 text-[10px] text-slate-600">
         Fechas ocupadas en Airbnb y Booking, reflejadas en Zentt.
       </p>
     </div>
@@ -192,19 +194,19 @@ const cards = [
 
 const FeaturesSection = () => {
   return (
-    <section id="funcionalidades" className="relative overflow-x-clip bg-card py-20 lg:py-28">
+    <section id="funcionalidades" className="relative scroll-mt-20 overflow-x-clip bg-white py-20 lg:py-28">
       <div className="pointer-events-none absolute right-0 top-40 h-96 w-96 rounded-full bg-primary/[0.03] blur-3xl" />
       <div className="pointer-events-none absolute bottom-20 left-0 h-96 w-96 rounded-full bg-accent/[0.03] blur-3xl" />
 
       <div className="relative container mx-auto px-4 lg:px-8">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 font-heading text-xs font-semibold tracking-wide text-primary">
-            CÓMO FUNCIONA
-          </span>
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <Badge variant="eyebrow" className="mb-4">
+            QUÉ INCLUYE TU PÁGINA
+          </Badge>
           <h2 className="mb-4 text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl">
             Basta de responder solo por el precio.
           </h2>
-        </div>
+        </Reveal>
 
         <ol className="mx-auto mb-16 flex max-w-4xl flex-wrap items-center justify-center gap-y-3">
           {flowSteps.map((step, index) => (
@@ -218,7 +220,7 @@ const FeaturesSection = () => {
               {index < flowSteps.length - 1 ? (
                 <ChevronRight
                   size={16}
-                  className="mx-1.5 shrink-0 text-muted-foreground/50 sm:mx-2"
+                  className="mx-1.5 shrink-0 text-slate-500 sm:mx-2"
                   aria-hidden
                 />
               ) : null}
@@ -230,7 +232,7 @@ const FeaturesSection = () => {
           {cards.map((c) => (
             <article
               key={c.title}
-              className="group relative overflow-hidden rounded-2xl border border-border/60 bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl sm:p-8"
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl sm:p-8"
             >
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.03] to-accent/[0.03] opacity-0 transition-opacity group-hover:opacity-100" />
               <div className="relative">
@@ -238,7 +240,7 @@ const FeaturesSection = () => {
                 <h3 className="mb-2 font-heading text-xl font-bold text-foreground">
                   {c.title}
                 </h3>
-                <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+                <ul className="space-y-2 text-sm leading-relaxed text-slate-700">
                   {c.points.map((point, index) => (
                     <li key={point} className="flex gap-2">
                       <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />

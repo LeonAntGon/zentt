@@ -1,29 +1,55 @@
+import type { CSSProperties } from "react";
 import { Navbar } from "@/components/landing/Navbar";
 import { AcmeHero } from "@/components/landing/AcmeHero";
 import { IntegrationsMarquee } from "@/components/landing/IntegrationsMarquee";
 import { ClientSitesSection } from "@/components/landing/ClientSitesSection";
 import FeaturesSection from "@/components/landing/FeaturesSection";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
-import ServicePricingSection from "@/components/landing/ServicePricingSection";
 import { HowWeWorkSection } from "@/components/landing/HowWeWorkSection";
+import { PaybackCalculator } from "@/components/landing/PaybackCalculator";
+import ServicePricingSection from "@/components/landing/ServicePricingSection";
 import { FaqSection } from "@/components/landing/FaqSection";
+import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
+import { MobileStickyCta } from "@/components/landing/MobileStickyCta";
 import Footer from "@/components/landing/Footer";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { FontVars } from "@/components/FontVars";
+import { LandingMotion } from "@/components/landing/LandingMotion";
+import { plusJakarta } from "@/lib/fonts/plusJakarta";
+
+/**
+ * Solo en la landing: gris secundario más oscuro (contraste AA holgado sobre
+ * blanco y #F8FAFC). No afecta al blog, login ni panel.
+ */
+const landingVars = {
+  "--muted-foreground": "215 25% 30%",
+} as CSSProperties;
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white font-body text-slate-900">
+    <div
+      className="min-h-screen bg-white font-prose text-slate-900 [&>footer]:font-body [&>nav]:font-body"
+      style={landingVars}
+    >
+      {/* Plus Jakarta Sans para el texto corrido de la landing */}
+      <FontVars vars={{ "--font-prose": plusJakarta.style.fontFamily }} />
       <GoogleAnalytics />
-      <Navbar />
-      <AcmeHero />
-      <IntegrationsMarquee />
-      <ClientSitesSection />
-      <FeaturesSection />
-      <TestimonialsSection />
-      <HowWeWorkSection />
-      <ServicePricingSection />
-      <FaqSection />
-      <Footer />
+      <LandingMotion>
+        <Navbar />
+        {/* Hero → franja de confianza + cupos → video */}
+        <AcmeHero />
+        <IntegrationsMarquee />
+        <ClientSitesSection />
+        <FeaturesSection />
+        <TestimonialsSection />
+        <HowWeWorkSection />
+        <PaybackCalculator />
+        <ServicePricingSection />
+        <FaqSection />
+        <FinalCtaSection />
+        <Footer />
+        <MobileStickyCta />
+      </LandingMotion>
     </div>
   );
 }

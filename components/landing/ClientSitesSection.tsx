@@ -1,111 +1,158 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ImageOff } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/landing/Reveal";
+import { Placeholder } from "@/components/landing/Placeholder";
 
-type ClientSite = {
+type FeaturedSite = {
   name: string;
   niche: string;
   domain: string;
   url: string;
-  image: string;
+  /** Captura real en celular (390 px de ancho). null = placeholder visible. */
+  mobileImage: string | null;
 };
 
 /** Orden intencional: primero las dos cabañas destacadas. */
-const sites: ClientSite[] = [
+const featured: FeaturedSite[] = [
   {
     name: "Cabañas La Norita",
     niche: "Cabañas",
     domain: "cabanaslanorita.com",
     url: "https://cabanaslanorita.com",
-    image: "/projects/lanorita.png",
+    // PLACEHOLDER: captura en celular de cabanaslanorita.com (el dominio no
+    // respondía al armar esta versión). Subila a /public/projects/ y poné la ruta.
+    mobileImage: null,
   },
   {
     name: "Guarida del Zorro",
     niche: "Alojamiento",
     domain: "guaridadelzorro.com",
     url: "https://guaridadelzorro.com",
-    image: "/projects/zorro.png",
-  },
-  {
-    name: "Inmo Nuevo",
-    niche: "Inmobiliaria",
-    domain: "inmonuevo.com.ar",
-    url: "https://inmonuevo.com.ar",
-    image: "/projects/inmonuevo.png",
+    mobileImage: "/projects/zorro-mobile.jpg",
   },
 ];
 
+const alsoMade = {
+  name: "Inmo Nuevo",
+  niche: "inmobiliaria",
+  url: "https://inmonuevo.com.ar",
+  image: "/projects/inmonuevo.png",
+};
+
+function PhoneMockup({ site }: { site: FeaturedSite }) {
+  return (
+    <div className="relative mx-auto w-[240px] sm:w-[260px]">
+      {/* Marco del teléfono */}
+      <div className="rounded-[2.6rem] bg-[#0A2342] p-2.5 shadow-2xl shadow-[#0A2342]/25 ring-1 ring-black/10">
+        <div className="relative aspect-[390/844] overflow-hidden rounded-[2.1rem] bg-white">
+          {/* Isla / notch */}
+          <span
+            aria-hidden
+            className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0A2342]"
+          />
+          {site.mobileImage ? (
+            <Image
+              src={site.mobileImage}
+              alt={`Captura en celular del sitio de ${site.name}`}
+              fill
+              sizes="260px"
+              loading="lazy"
+              className="object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 border-4 border-dashed border-amber-400 bg-amber-50 px-6 text-center">
+              <ImageOff size={28} className="text-amber-800" aria-hidden />
+              <Placeholder className="text-xs">
+                Captura en celular de {site.domain}
+              </Placeholder>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ClientSitesSection() {
   return (
-    <section id="casos" className="scroll-mt-20 bg-card py-20 lg:py-28">
+    <section
+      id="casos"
+      className="scroll-mt-20 bg-[#F8FAFC] py-20 lg:py-28"
+    >
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 font-heading text-xs font-semibold tracking-wide text-primary">
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
+          <Badge variant="eyebrow" className="mb-4">
             CASOS REALES
-          </span>
-          <h2 className="mb-4 text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl">
+          </Badge>
+          <h2 className="mb-4 text-3xl font-bold leading-tight text-[#0A2342] md:text-4xl lg:text-5xl">
             Webs que ya hice
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-slate-700">
             Páginas publicadas y funcionando. Entrá, miralas y sacate las dudas
             antes de escribirme.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {sites.map((site) => (
-            <a
-              key={site.domain}
-              href={site.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Ver el sitio de ${site.name} (se abre en otra pestaña)`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              {/* Barra de navegador */}
-              <div className="flex items-center gap-2 border-b border-border/60 bg-slate-50 px-3.5 py-2.5">
-                <span className="flex shrink-0 gap-1.5" aria-hidden>
-                  <span className="h-2 w-2 rounded-full bg-slate-300" />
-                  <span className="h-2 w-2 rounded-full bg-slate-300" />
-                  <span className="h-2 w-2 rounded-full bg-slate-300" />
-                </span>
-                <span className="ml-1 min-w-0 flex-1 truncate rounded-md bg-white px-2.5 py-1 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200">
-                  {site.domain}
-                </span>
-                <ArrowUpRight
-                  size={14}
-                  className="shrink-0 text-slate-400 transition-colors group-hover:text-primary"
-                  aria-hidden
-                />
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10">
+          {featured.map((site, i) => (
+            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center">
+              <PhoneMockup site={site} />
+              <div className="mt-6 text-center">
+                <p className="font-heading text-xl font-bold text-[#0A2342]">
+                  {site.name}
+                </p>
+                <p className="mt-0.5 text-sm text-slate-700">
+                  {site.niche} · {site.domain}
+                </p>
               </div>
-
-              {/* Captura del sitio */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
-                <Image
-                  src={site.image}
-                  alt={`Sitio web de ${site.name}`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-
-              <div className="flex flex-1 items-end justify-between gap-3 border-t border-border/60 p-5">
-                <div className="min-w-0">
-                  <p className="truncate font-heading text-lg font-bold text-foreground">
-                    {site.name}
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {site.niche}
-                  </p>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary">
-                  Ver sitio
-                  <ArrowUpRight size={15} aria-hidden />
-                </span>
-              </div>
-            </a>
+              <a
+                href={site.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver sitio de ${site.name} (se abre en otra pestaña)`}
+                className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-xl border-2 border-[#0A2342] px-5 font-heading text-sm font-semibold text-[#0A2342] transition-colors hover:bg-[#0A2342] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Ver sitio
+                <ArrowUpRight size={16} aria-hidden />
+              </a>
+            </Reveal>
           ))}
         </div>
+
+        {/* También hice */}
+        <Reveal className="mx-auto mt-14 max-w-xl">
+          <a
+            href={alsoMade.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver sitio de ${alsoMade.name} (se abre en otra pestaña)`}
+            className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3 pr-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="relative aspect-[1329/639] w-28 shrink-0 overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
+              <Image
+                src={alsoMade.image}
+                alt=""
+                fill
+                sizes="112px"
+                loading="lazy"
+                className="object-cover object-top"
+              />
+            </span>
+            <span className="min-w-0 flex-1 text-sm text-slate-800">
+              También hice:{" "}
+              <span className="font-semibold text-[#0A2342]">
+                {alsoMade.name}
+              </span>{" "}
+              ({alsoMade.niche})
+            </span>
+            <ArrowUpRight
+              size={18}
+              className="shrink-0 text-[#184E77] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden
+            />
+          </a>
+        </Reveal>
       </div>
     </section>
   );
