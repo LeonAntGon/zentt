@@ -4,10 +4,20 @@ import { perfil } from "@/config/perfil";
 import { GuaranteeSealShort } from "@/components/landing/GuaranteeSeal";
 import { Placeholder } from "@/components/landing/Placeholder";
 
-/** Miniaturas reales de webs publicadas (ver ClientSitesSection). */
+/** Logos de webs publicadas (ver ClientSitesSection). */
 const thumbs = [
-  { src: "/projects/zorro-mobile.jpg", alt: "Guarida del Zorro" },
-  { src: "/projects/lanorita.png", alt: "Cabañas La Norita" },
+  {
+    src: "/icono-de-guarida-del-zorro.png",
+    alt: "Guarida del Zorro",
+    // Ícono transparente: entero, con aire, sobre blanco.
+    imgClass: "object-contain p-1",
+  },
+  {
+    src: "/lanorita-logo.jpg",
+    alt: "Cabañas La Norita",
+    // Logo con fondo propio: ampliado para que llene el círculo.
+    imgClass: "object-cover scale-[1.35]",
+  },
 ];
 
 /** Franja de confianza bajo el botón del hero. */
@@ -23,14 +33,14 @@ export function TrustStrip() {
           {thumbs.map((t) => (
             <span
               key={t.src}
-              className="relative h-9 w-9 overflow-hidden rounded-full bg-slate-100 ring-2 ring-white"
+              className="relative h-9 w-9 overflow-hidden rounded-full bg-white ring-2 ring-white shadow-sm"
             >
               <Image
                 src={t.src}
                 alt=""
                 fill
                 sizes="36px"
-                className="object-cover object-top"
+                className={t.imgClass}
               />
             </span>
           ))}
@@ -51,7 +61,7 @@ export function TrustStrip() {
               alt={perfil.nombre ?? ""}
               fill
               sizes="36px"
-              className="object-cover"
+              className="object-cover object-[50%_35%]"
             />
           ) : (
             // PLACEHOLDER: foto del dueño (config/perfil.ts → foto)

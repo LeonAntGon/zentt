@@ -20,16 +20,14 @@ const featured: FeaturedSite[] = [
     niche: "Cabañas",
     domain: "cabanaslanorita.com",
     url: "https://cabanaslanorita.com",
-    // PLACEHOLDER: captura en celular de cabanaslanorita.com (el dominio no
-    // respondía al armar esta versión). Subila a /public/projects/ y poné la ruta.
-    mobileImage: null,
+    mobileImage: "/screenshot_lanorita.PNG",
   },
   {
     name: "Guarida del Zorro",
     niche: "Alojamiento",
     domain: "guaridadelzorro.com",
     url: "https://guaridadelzorro.com",
-    mobileImage: "/projects/zorro-mobile.jpg",
+    mobileImage: "/screenshot_guaridadelzorro.PNG",
   },
 ];
 
@@ -45,7 +43,7 @@ function PhoneMockup({ site }: { site: FeaturedSite }) {
     <div className="relative mx-auto w-[240px] sm:w-[260px]">
       {/* Marco del teléfono */}
       <div className="rounded-[2.6rem] bg-[#0A2342] p-2.5 shadow-2xl shadow-[#0A2342]/25 ring-1 ring-black/10">
-        <div className="relative aspect-[390/844] overflow-hidden rounded-[2.1rem] bg-white">
+        <div className="relative aspect-[9/16] overflow-hidden rounded-[2.1rem] bg-white">
           {/* Isla / notch */}
           <span
             aria-hidden

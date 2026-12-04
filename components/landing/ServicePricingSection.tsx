@@ -28,7 +28,7 @@ const custom = [
 
 const ServicePricingSection = () => {
   return (
-    <section id="precios" className="scroll-mt-20 bg-white py-20 lg:py-28">
+    <section id="precios" className="scroll-mt-20 overflow-x-clip bg-white py-20 lg:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <Reveal className="mx-auto mb-14 max-w-2xl text-center">
           <Badge variant="eyebrow" className="mb-4">

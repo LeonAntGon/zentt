@@ -28,7 +28,7 @@ const landingVars = {
 export default function HomePage() {
   return (
     <div
-      className="min-h-screen bg-white font-prose text-slate-900 [&>footer]:font-body [&>nav]:font-body"
+      className="min-h-screen overflow-x-clip bg-white font-prose text-slate-900 [&>footer]:font-body [&>nav]:font-body"
       style={landingVars}
     >
       {/* Plus Jakarta Sans para el texto corrido de la landing */}

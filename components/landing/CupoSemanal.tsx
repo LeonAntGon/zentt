@@ -1,5 +1,34 @@
-import { cupos, cuposLibres, formatActualizado } from "@/config/cupos";
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  cupos,
+  cuposLibres,
+  formatFecha,
+  hoyEnArgentina,
+  semanaSiguiente,
+} from "@/config/cupos";
 import { cn } from "@/lib/utils";
+
+function fechasDeHoy() {
+  const hoy = hoyEnArgentina();
+  return { semana: semanaSiguiente(hoy), actualizado: formatFecha(hoy) };
+}
+
+/**
+ * Semana y fecha calculadas con el día de hoy. El primer render usa la fecha
+ * del servidor (la página puede ser estática); al montar se recalcula con la
+ * fecha real del visitante, así nunca queda una fecha vieja.
+ */
+function useCuposFechas() {
+  const [fechas, setFechas] = useState<ReturnType<typeof fechasDeHoy> | null>(null);
+  useEffect(() => {
+    setFechas(fechasDeHoy());
+  }, []);
+  // Antes de montar: fecha del render (servidor o build). Los nodos que la
+  // muestran llevan suppressHydrationWarning; el efecto la corrige enseguida.
+  return fechas ?? fechasDeHoy();
+}
 
 type CupoSemanalProps = {
   variant?: "compact" | "full";
@@ -11,7 +40,8 @@ type CupoSemanalProps = {
  * contadores. Casilleros rellenos = tomados, vacíos = libres.
  */
 export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
-  const { semana, tomados, total, actualizado } = cupos;
+  const { tomados, total } = cupos;
+  const { semana, actualizado } = useCuposFechas();
   const libres = cuposLibres();
   const completa = libres === 0;
   const taken = Math.min(total, Math.max(0, tomados));
@@ -56,6 +86,7 @@ export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
             "font-semibold text-sunset-ink",
             compact ? "text-left text-sm leading-snug" : "text-base leading-snug",
           )}
+          suppressHydrationWarning
         >
           {mensaje}
         </p>
@@ -65,8 +96,9 @@ export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
           "text-slate-700",
           compact ? "mt-1.5 text-left text-xs" : "mt-3 text-xs",
         )}
+        suppressHydrationWarning
       >
-        Actualizado el {formatActualizado(actualizado)}
+        Actualizado el {actualizado}
       </p>
     </div>
   );

@@ -5,9 +5,9 @@
  */
 export const perfil = {
   /** Tu nombre tal como querés que aparezca ("[nombre] · Hecho en Tucumán"). */
-  nombre: null as string | null,
-  /** Foto tuya cuadrada (mín. 96×96 px) en /public, ej: "/assets/yo.jpg". */
-  foto: null as string | null,
+  nombre: "Leonardo González" as string | null,
+  /** Foto tuya (mín. 96×96 px) en /public, ej: "/assets/yo.jpg". */
+  foto: "/me.png" as string | null,
   /** Link a tu perfil de Google (reseñas). Ej: "https://g.page/r/…". */
   googleResenasUrl: null as string | null,
 };
