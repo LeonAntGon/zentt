@@ -38,8 +38,8 @@ const ServicePricingSection = () => {
             Un pago. Tu web lista para la temporada.
           </h2>
           <p className="text-lg text-slate-700">
-            Sin mensualidades y sin comisiones por reserva. El cobro se coordina
-            por fuera, en pesos y con Mercado Pago.
+            Sin mensualidades y sin comisiones por reserva. Pagás en pesos, por
+            transferencia desde el banco o la billetera que ya usás.
           </p>
         </Reveal>
 
@@ -83,8 +83,8 @@ const ServicePricingSection = () => {
               <div className="mt-6 flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] p-4 ring-1 ring-slate-200">
                 <Landmark size={18} className="mt-0.5 shrink-0 text-[#184E77]" aria-hidden />
                 <p className="text-sm text-slate-800">
-                  Pagás al final, cuando tu web está terminada. Mercado Pago en
-                  pesos.
+                  Pagás al final, cuando tu web está terminada. Por
+                  transferencia en pesos, desde cualquier banco o billetera.
                 </p>
               </div>
 
