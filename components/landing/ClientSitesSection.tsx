@@ -20,14 +20,14 @@ const featured: FeaturedSite[] = [
     niche: "Cabañas",
     domain: "cabanaslanorita.com",
     url: "https://cabanaslanorita.com",
-    mobileImage: "/screenshot_lanorita.PNG",
+    mobileImage: "/la-norita-mobile.png",
   },
   {
     name: "Guarida del Zorro",
     niche: "Alojamiento",
     domain: "guaridadelzorro.com",
     url: "https://guaridadelzorro.com",
-    mobileImage: "/screenshot_guaridadelzorro.PNG",
+    mobileImage: "/guarida-del-zorro-mobile.png",
   },
 ];
 
