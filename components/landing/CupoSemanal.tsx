@@ -36,8 +36,10 @@ type CupoSemanalProps = {
 };
 
 /**
- * Cupos de la semana. Todo sale de config/cupos.ts: sin aleatorios ni
- * contadores. Casilleros rellenos = tomados, vacíos = libres.
+ * Cupos de la semana, en una línea sin caja. Todo sale de config/cupos.ts:
+ * sin aleatorios ni contadores. Punto relleno = tomado, punto vacío = libre.
+ * El texto repite la información, así que los puntos son solo un refuerzo.
+ * - compact: centrado (hero) · full: alineado a la izquierda (tarjeta de precios).
  */
 export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
   const { tomados, total } = cupos;
@@ -45,7 +47,7 @@ export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
   const libres = cuposLibres();
   const completa = libres === 0;
   const taken = Math.min(total, Math.max(0, tomados));
-  const compact = variant === "compact";
+  const centered = variant === "compact";
 
   const mensaje = completa
     ? "Esta semana está completa. Reservá para la semana siguiente."
@@ -54,19 +56,17 @@ export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-sunset/40 bg-sunset-soft",
-        compact ? "px-4 py-3" : "p-4 sm:p-5",
+        "flex flex-col gap-1",
+        centered ? "items-center text-center" : "items-start text-left",
         className,
       )}
     >
-      <div
-        className={cn(
-          "flex items-center",
-          compact ? "gap-3" : "flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4",
-        )}
+      <p
+        className="text-balance text-[15px] font-semibold leading-snug text-[#0A2342]"
+        suppressHydrationWarning
       >
-        <div
-          className="flex shrink-0 gap-1.5"
+        <span
+          className="mr-2.5 inline-flex gap-1.5 align-[0.05em]"
           role="img"
           aria-label={`${taken} de ${total} lugares tomados`}
         >
@@ -74,30 +74,15 @@ export function CupoSemanal({ variant = "full", className }: CupoSemanalProps) {
             <span
               key={i}
               className={cn(
-                "rounded-md border-2 border-sunset",
-                compact ? "h-5 w-5" : "h-8 w-8",
-                i < taken ? "bg-sunset" : "bg-white",
+                "h-2.5 w-2.5 rounded-full border-2 border-[#F59E0B]",
+                i < taken ? "bg-[#F59E0B]" : "bg-transparent",
               )}
             />
           ))}
-        </div>
-        <p
-          className={cn(
-            "font-semibold text-sunset-ink",
-            compact ? "text-left text-sm leading-snug" : "text-base leading-snug",
-          )}
-          suppressHydrationWarning
-        >
-          {mensaje}
-        </p>
-      </div>
-      <p
-        className={cn(
-          "text-slate-700",
-          compact ? "mt-1.5 text-left text-xs" : "mt-3 text-xs",
-        )}
-        suppressHydrationWarning
-      >
+        </span>
+        {mensaje}
+      </p>
+      <p className="text-xs text-slate-500" suppressHydrationWarning>
         Actualizado el {actualizado}
       </p>
     </div>

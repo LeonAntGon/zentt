@@ -58,7 +58,7 @@ export function MobileStickyCta() {
         <WhatsAppIcon className="h-5 w-5" title="" />
         Pedí tu demo por WhatsApp
       </a>
-      <p className="mt-1.5 text-center text-xs font-medium text-sunset-ink">
+      <p className="mt-1.5 text-center text-xs font-medium text-[#0A2342]">
         {cuposResumen()}
       </p>
     </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { SaasVideoShowcase } from "@/components/landing/SaasVideoShowcase";
@@ -69,21 +68,14 @@ export function AcmeHero() {
                   Pedí tu demo por WhatsApp
                 </a>
               </Button>
-              <a
-                href="#casos"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-heading text-sm font-semibold text-[#184E77] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                Ver webs que ya hice
-                <ArrowDown size={16} aria-hidden />
-              </a>
             </motion.div>
 
             <motion.div
-              className="mt-7 flex w-full flex-col items-center gap-4"
+              className="mt-6 flex w-full flex-col items-center gap-4"
               {...enter(0.4)}
             >
               <TrustStrip />
-              <CupoSemanal variant="compact" className="w-full max-w-md" />
+              <CupoSemanal variant="compact" />
             </motion.div>
 
             <motion.div className="mt-10 w-full sm:mt-12" {...enter(0.5)}>

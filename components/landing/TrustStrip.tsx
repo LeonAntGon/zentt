@@ -1,87 +1,52 @@
 import Image from "next/image";
-import { MapPin, UserRound } from "lucide-react";
+import { ArrowDown, ShieldCheck } from "lucide-react";
 import { perfil } from "@/config/perfil";
-import { GuaranteeSealShort } from "@/components/landing/GuaranteeSeal";
-import { Placeholder } from "@/components/landing/Placeholder";
 
-/** Logos de webs publicadas (ver ClientSitesSection). */
-const thumbs = [
-  {
-    src: "/icono-de-guarida-del-zorro.png",
-    alt: "Guarida del Zorro",
-    // Ícono transparente: entero, con aire, sobre blanco.
-    imgClass: "object-contain p-1",
-  },
-  {
-    src: "/lanorita-logo.jpg",
-    alt: "Cabañas La Norita",
-    // Logo con fondo propio: ampliado para que llene el círculo.
-    imgClass: "object-cover scale-[1.35]",
-  },
-];
+/** Separador "·" solo en desktop: en celular la fila se parte en líneas sin puntos sueltos. */
+function Sep() {
+  return (
+    <li aria-hidden className="hidden text-slate-400 sm:block">
+      ·
+    </li>
+  );
+}
 
-/** Franja de confianza bajo el botón del hero. */
+/** Fila de confianza bajo el botón del hero. */
 export function TrustStrip() {
   return (
-    <ul className="flex w-full max-w-3xl flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-3">
-      <li className="order-first sm:order-none">
-        <GuaranteeSealShort />
+    <ul className="flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] leading-snug text-[#334155] sm:gap-x-2.5">
+      <li className="inline-flex items-center gap-1.5">
+        <ShieldCheck size={17} className="shrink-0 text-[#059669]" aria-hidden />
+        Pagás cuando está terminada
       </li>
 
-      <li className="flex items-center gap-2.5">
-        <span className="flex -space-x-2.5" aria-hidden>
-          {thumbs.map((t) => (
-            <span
-              key={t.src}
-              className="relative h-9 w-9 overflow-hidden rounded-full bg-white ring-2 ring-white shadow-sm"
-            >
-              <Image
-                src={t.src}
-                alt=""
-                fill
-                sizes="36px"
-                className={t.imgClass}
-              />
-            </span>
-          ))}
-        </span>
-        <a
-          href="#casos"
-          className="text-sm font-semibold text-slate-800 underline-offset-4 hover:underline"
-        >
-          Webs funcionando hoy
-        </a>
-      </li>
+      <Sep />
 
-      <li className="flex items-center gap-2.5">
-        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 ring-2 ring-white">
-          {perfil.foto ? (
+      <li className="inline-flex items-center gap-2">
+        {perfil.foto ? (
+          <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-slate-200">
             <Image
               src={perfil.foto}
-              alt={perfil.nombre ?? ""}
+              alt=""
               fill
-              sizes="36px"
+              sizes="24px"
               className="object-cover object-[50%_35%]"
             />
-          ) : (
-            // PLACEHOLDER: foto del dueño (config/perfil.ts → foto)
-            <span
-              className="flex h-full w-full items-center justify-center rounded-full border-2 border-dashed border-amber-500 bg-amber-100 text-amber-900"
-              title="Placeholder: tu foto"
-            >
-              <UserRound size={18} aria-hidden />
-              <span className="sr-only">Foto pendiente</span>
-            </span>
-          )}
-        </span>
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-slate-800">
-          {perfil.nombre ?? <Placeholder>[mi nombre]</Placeholder>}
-          <span className="text-slate-500" aria-hidden>
-            ·
           </span>
-          <MapPin size={14} className="text-[#184E77]" aria-hidden />
-          Hecho en Tucumán
-        </span>
+        ) : null}
+        {perfil.nombre}, Tucumán
+      </li>
+
+      <Sep />
+
+      <li>
+        <a
+          href="#casos"
+          className="inline-flex min-h-6 items-center gap-1 font-semibold text-[#184E77] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Ver webs que ya hice
+          <ArrowDown size={15} aria-hidden />
+        </a>
       </li>
     </ul>
   );

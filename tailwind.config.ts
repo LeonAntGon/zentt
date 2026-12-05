@@ -66,11 +66,6 @@ const config: Config = {
           DEFAULT: "hsl(var(--whatsapp))",
           foreground: "hsl(var(--whatsapp-foreground))",
         },
-        sunset: {
-          DEFAULT: "hsl(var(--sunset))",
-          ink: "hsl(var(--sunset-ink))",
-          soft: "hsl(var(--sunset-soft))",
-        },
         airbnb: {
           DEFAULT: "hsl(var(--airbnb))",
           foreground: "hsl(var(--airbnb-foreground))",

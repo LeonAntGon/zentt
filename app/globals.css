@@ -48,13 +48,6 @@
     --airbnb: 349 100% 61%;
     --airbnb-foreground: 0 0% 100%;
 
-    /* Acento cálido "atardecer": SOLO sello de garantía e indicador de cupos.
-       --sunset (bordes/rellenos, 3:1+ sobre blanco) · --sunset-ink (texto, AA)
-       · --sunset-soft (fondo suave). */
-    --sunset: 22 85% 45%;
-    --sunset-ink: 20 80% 32%;
-    --sunset-soft: 30 100% 96%;
-
     --sidebar-background: 213 74% 12%;
     --sidebar-foreground: 210 40% 96%;
     --sidebar-primary: 213 74% 15%;
