@@ -46,11 +46,30 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'self' http://localhost:5173 http://127.0.0.1:5173 https://*.vercel.app https://xn--cabaaslanorita-tnb.com https://www.xn--cabaaslanorita-tnb.com",
+              "frame-ancestors 'self' http://localhost:5173 http://127.0.0.1:5173 https://xn--cabaaslanorita-tnb.com https://www.xn--cabaaslanorita-tnb.com",
           },
         ],
       },
     ];
+
+    // Headers de seguridad globales (excepto /embed, que debe poder enmarcarse).
+    headers.unshift({
+      source: "/((?!embed).*)",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=31536000",
+        },
+        {
+          key: "Permissions-Policy",
+          value: "camera=(), microphone=(), geolocation=(), payment=()",
+        },
+      ],
+    });
 
     if (isPreview) {
       headers.push({
