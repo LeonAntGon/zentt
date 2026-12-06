@@ -31,10 +31,10 @@ export const metadata: Metadata = {
       "Dejá de regalarle comisiones a Booking y Airbnb. Tu página de reservas directas, conectada a WhatsApp, llave en mano y con pago único.",
     images: [
       {
-        url: "/assets/og-image.jpg",
+        url: "/assets/nueva-og-image.png",
         width: 1200,
         height: 630,
-        type: "image/jpeg",
+        type: "image/png",
         alt: "Zentt",
       },
     ],
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "Zentt — Páginas de reservas directas para alojamientos",
     description:
       "Dejá de regalarle comisiones a Booking y Airbnb. Tu página de reservas directas, conectada a WhatsApp, llave en mano y con pago único.",
-    images: ["/assets/og-image.jpg"],
+    images: ["/assets/nueva-og-image.png"],
   },
 };
 
