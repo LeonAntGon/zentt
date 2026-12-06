@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 
+/** Solo http(s), mailto:, tel: y rutas relativas; bloquea javascript:, data:, etc. */
+function safeUrl(url: string): string {
+  const value = url.trim();
+  if (/^(https?:|mailto:|tel:)/i.test(value)) return value;
+  if (/^(\/|#|\.\/|\.\.\/)/.test(value) || !/^[a-z][a-z0-9+.-]*:/i.test(value)) return value;
+  return "#";
+}
+
 function inlineMarkdown(value: string, keyPrefix: string): ReactNode[] {
   const tokens = /(!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_)/g;
   const result: ReactNode[] = [];
@@ -8,10 +16,10 @@ function inlineMarkdown(value: string, keyPrefix: string): ReactNode[] {
   let index = 0;
   while ((match = tokens.exec(value))) {
     if (match.index > cursor) result.push(value.slice(cursor, match.index));
-    if (match[1]) result.push(<img key={`${keyPrefix}-img-${index}`} src={match[3]} alt={match[2] || "Imagen del artículo"} loading="lazy" decoding="async" />);
+    if (match[1]) result.push(<img key={`${keyPrefix}-img-${index}`} src={safeUrl(match[3])} alt={match[2] || "Imagen del artículo"} loading="lazy" decoding="async" />);
     else if (match[4]) {
       const external = /^https?:\/\//i.test(match[5]);
-      result.push(<a key={`${keyPrefix}-link-${index}`} href={match[5]} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>{match[4]}</a>);
+      result.push(<a key={`${keyPrefix}-link-${index}`} href={safeUrl(match[5])} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>{match[4]}</a>);
     } else if (match[6]) result.push(<code key={`${keyPrefix}-code-${index}`}>{match[6]}</code>);
     else if (match[7] || match[8]) result.push(<strong key={`${keyPrefix}-strong-${index}`}>{match[7] || match[8]}</strong>);
     else result.push(<em key={`${keyPrefix}-em-${index}`}>{match[9] || match[10]}</em>);
