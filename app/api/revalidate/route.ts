@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { timingSafeEqual } from "node:crypto";
 
 /**
  * Webhook de revalidación on-demand (mismo secret BLOG_REVALIDATE_SECRET).
@@ -9,12 +10,22 @@ import { revalidatePath, revalidateTag } from "next/cache";
  *   `{ site: string }` -> revalidateTag(`site-<slug>`) para la página del
  *   cliente y las fichas de sus cabañas. No toca el blog.
  */
+function safeEqual(a: string, b: string): boolean {
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,149}$/i;
 export async function POST(request: NextRequest) {
   const expected = process.env.BLOG_REVALIDATE_SECRET;
-  const secret = request.nextUrl.searchParams.get("secret");
+  // Preferido: header (no queda en logs de URLs). La query `?secret=` se
+  // mantiene solo por compatibilidad con clientes antiguos.
+  const secret =
+    request.headers.get("x-revalidate-secret") ??
+    request.nextUrl.searchParams.get("secret");
 
-  if (!expected || secret !== expected) {
+  if (!expected || !secret || !safeEqual(secret, expected)) {
     return NextResponse.json({ revalidated: false }, { status: 401 });
   }
 
@@ -35,7 +46,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ revalidated: true, sites });
   }
 
-  const slug = typeof body.slug === "string" ? body.slug : undefined;
+  const slug =
+    typeof body.slug === "string" && SLUG_RE.test(body.slug) ? body.slug : undefined;
 
   revalidatePath("/blog");
   revalidatePath("/(main)/blog/categoria/[category]", "page");
