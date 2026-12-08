@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { BLOG_CACHE_TAG, BLOG_CATEGORIES, BLOG_TAGS } from "@/lib/blog";
 
 /**
  * Webhook de revalidación on-demand (mismo secret BLOG_REVALIDATE_SECRET).
@@ -37,9 +38,14 @@ export async function POST(request: NextRequest) {
 
   const slug = typeof body.slug === "string" ? body.slug : undefined;
 
+  // Invalida todos los fetch al CMS (listado, post, categorías, etiquetas, sitemap, feed)...
+  revalidateTag(BLOG_CACHE_TAG);
+  // ...y las rutas concretas (más fiable que un patrón dinámico con el grupo (main)).
   revalidatePath("/blog");
-  revalidatePath("/(main)/blog/categoria/[category]", "page");
-  revalidatePath("/(main)/blog/etiqueta/[tag]", "page");
+  for (const category of BLOG_CATEGORIES) {
+    revalidatePath(`/blog/categoria/${category.slug}`);
+  }
+  for (const tag of BLOG_TAGS) revalidatePath(`/blog/etiqueta/${tag.slug}`);
   revalidatePath("/sitemap.xml");
   revalidatePath("/feed.xml");
   if (slug) revalidatePath(`/blog/${slug}`);

@@ -25,6 +25,9 @@ const BLOG_API_URL = (
   process.env.BLOG_API_URL || process.env.NEXT_PUBLIC_BLOG_API_URL || ""
 ).replace(/\/$/, "");
 
+/** Tag de caché de todos los fetch al CMS; el webhook de revalidación lo invalida. */
+export const BLOG_CACHE_TAG = "blog";
+
 const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 
 function blogApiUrl(params: Record<string, string>) {
@@ -48,7 +51,7 @@ async function fetchBlogApi(params: Record<string, string> = {}): Promise<BlogPo
   let response: Response;
   try {
     response = await fetch(url, {
-      next: { revalidate: 300 },
+      next: { revalidate: 300, tags: [BLOG_CACHE_TAG] },
       headers: { Accept: "application/json" },
     });
   } catch {
