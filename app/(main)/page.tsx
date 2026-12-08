@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/landing/Navbar";
 import { AcmeHero } from "@/components/landing/AcmeHero";
 import { IntegrationsMarquee } from "@/components/landing/IntegrationsMarquee";
@@ -16,6 +17,13 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { FontVars } from "@/components/FontVars";
 import { LandingMotion } from "@/components/landing/LandingMotion";
 import { plusJakarta } from "@/lib/fonts/plusJakarta";
+
+export const metadata: Metadata = {
+  title: "Zentt — Páginas de reservas directas para alojamientos",
+  description:
+    "Te armo la página de reservas directas de tu alojamiento, conectada a WhatsApp y lista para la temporada. Pago único, llave en mano.",
+  alternates: { canonical: "/" },
+};
 
 /**
  * Solo en la landing: gris secundario más oscuro (contraste AA holgado sobre
