@@ -8,6 +8,9 @@ import {
   type BlogPost,
 } from "@/lib/blog";
 
+// Sin esto el sitemap se prerrenderiza en el build (sin posts) y nunca se regenera.
+export const revalidate = 300;
+
 function postDate(post: BlogPost) {
   const date = new Date(post.updatedAt || post.createdAt);
   return Number.isNaN(date.getTime()) ? null : date;
