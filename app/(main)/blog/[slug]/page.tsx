@@ -217,18 +217,6 @@ export default async function BlogPostPage({ params }: Params) {
             </div>
           )}
 
-          <div className="mt-10 rounded-2xl border border-sky-200 bg-sky-50 p-6 sm:p-8">
-            <p className="text-lg font-bold text-primary">¿Querés vender más directo?</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Te armamos la página de reservas directas de tu alojamiento, conectada a WhatsApp y lista para la temporada.
-            </p>
-            <Link
-              href="/#precios"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary/90"
-            >
-              Ver planes y precios
-            </Link>
-          </div>
         </article>
 
         {relatedPosts.length > 0 && (
