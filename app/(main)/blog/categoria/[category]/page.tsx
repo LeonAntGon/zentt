@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { BlogListing } from "@/components/blog/BlogListing";
+import { buildSocialMetadata } from "@/lib/seo";
 import {
   decodeBlogParam,
   getCategoryLabel,
@@ -23,10 +24,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isKnownCategory(slug)) return {};
   const label = getCategoryLabel(slug);
   const posts = await getPosts(slug);
+  const title = `${label} | Blog de Zentt`;
+  const description = `Artículos de Zentt sobre ${label}.`;
+  const url = `/blog/categoria/${encodeURIComponent(slug)}`;
   return {
-    title: `${label} | Blog de Zentt`,
-    description: `Artículos de Zentt sobre ${label}.`,
-    alternates: { canonical: `/blog/categoria/${encodeURIComponent(slug)}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    ...buildSocialMetadata({ title, description, url }),
     robots: posts.length > 0 ? undefined : { index: false, follow: true },
   };
 }

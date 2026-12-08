@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { BlogListing } from "@/components/blog/BlogListing";
+import { buildSocialMetadata } from "@/lib/seo";
 import {
   BLOG_CATEGORIES,
   BLOG_POSTS_PER_PAGE,
@@ -20,19 +21,17 @@ function parsePage(value?: string) {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { page: rawPage } = await searchParams;
   const page = parsePage(rawPage);
+  const url = page > 1 ? `/blog?page=${page}` : "/blog";
   return {
     title: "Blog de Zentt | Reservas directas y marketing para alojamientos",
     description:
       "Estrategias de reservas directas, marketing y presencia digital para alojamientos turísticos.",
-    alternates: {
-      canonical: page > 1 ? `/blog?page=${page}` : "/blog",
-    },
-    openGraph: {
+    alternates: { canonical: url },
+    ...buildSocialMetadata({
       title: "Blog de Zentt | Reservas directas para alojamientos",
       description: "Ideas prácticas para conseguir más reservas directas.",
-      type: "website",
-      url: page > 1 ? `/blog?page=${page}` : "/blog",
-    },
+      url,
+    }),
   };
 }
 

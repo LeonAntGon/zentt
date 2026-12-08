@@ -7,6 +7,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
+import { buildSocialMetadata } from "@/lib/seo";
 import {
   getBlogCoverImage,
   getBlogMetaDescription,
@@ -56,21 +57,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${title} | Blog de Zentt`,
     description,
     alternates: { canonical: getBlogUrl(post.slug) },
-    openGraph: {
+    ...buildSocialMetadata({
       type: "article",
       title,
       description,
       url: getBlogUrl(post.slug),
+      image,
+      imageAlt: post.title,
       publishedTime: post.createdAt,
       modifiedTime: post.updatedAt || post.createdAt,
-      images: image ? [{ url: image, alt: post.title }] : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: image ? [image] : undefined,
-    },
+    }),
   };
 }
 
