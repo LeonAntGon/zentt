@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { CookieConsent } from "@/components/consent/CookieConsent";
+import { Analytics } from "@/components/analytics/Analytics";
 import { FontVars } from "@/components/FontVars";
 import { plusJakarta } from "@/lib/fonts/plusJakarta";
 import { montserratNoPreload } from "@/lib/fonts/montserratNoPreload";
@@ -20,8 +19,7 @@ export default function PublicSiteLayout({
           "--font-heading": montserratNoPreload.style.fontFamily,
         }}
       />
-      <GoogleAnalytics />
-      <CookieConsent />
+      <Analytics />
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>
     </div>
   );

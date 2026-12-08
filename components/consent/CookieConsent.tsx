@@ -10,8 +10,7 @@ import {
   type CookieConsentChoice,
 } from "@/lib/cookieConsent";
 
-export function CookieConsent() {
-  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+export function CookieConsent({ measurementId }: { measurementId?: string }) {
   const [choice, setChoice] = useState<CookieConsentChoice | null | undefined>(
     undefined
   );

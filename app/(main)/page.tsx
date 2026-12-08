@@ -13,7 +13,7 @@ import { FaqSection } from "@/components/landing/FaqSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
 import { MobileStickyCta } from "@/components/landing/MobileStickyCta";
 import Footer from "@/components/landing/Footer";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { Analytics } from "@/components/analytics/Analytics";
 import { FontVars } from "@/components/FontVars";
 import { LandingMotion } from "@/components/landing/LandingMotion";
 import { plusJakarta } from "@/lib/fonts/plusJakarta";
@@ -41,7 +41,7 @@ export default function HomePage() {
     >
       {/* Plus Jakarta Sans para el texto corrido de la landing */}
       <FontVars vars={{ "--font-prose": plusJakarta.style.fontFamily }} />
-      <GoogleAnalytics />
+      <Analytics />
       <LandingMotion>
         <Navbar />
         {/* Hero → franja de confianza + cupos → video */}

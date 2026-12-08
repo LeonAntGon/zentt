@@ -18,8 +18,7 @@ declare global {
   }
 }
 
-export function GoogleAnalytics() {
-  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+export function GoogleAnalytics({ measurementId }: { measurementId?: string }) {
   const pathname = usePathname();
   const [consent, setConsent] = useState<CookieConsentChoice | null>(null);
 
