@@ -10,6 +10,7 @@ import {
   getPublishedBlogsByTag,
   getTagLabel,
   isKnownTag,
+  MIN_POSTS_TO_INDEX_TAG,
 } from "@/lib/blog";
 
 type Params = { params: Promise<{ tag: string }> };
@@ -32,7 +33,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     ...buildSocialMetadata({ title, description, url }),
-    robots: posts.length > 0 ? undefined : { index: false, follow: true },
+    // Vacía o delgada (< MIN_POSTS_TO_INDEX_TAG): no indexar, pero sí seguir enlaces.
+    robots:
+      posts.length >= MIN_POSTS_TO_INDEX_TAG ? undefined : { index: false, follow: true },
   };
 }
 
