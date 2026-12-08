@@ -89,6 +89,9 @@ export function getPublishedBlogs() {
 
 export const BLOG_POSTS_PER_PAGE = 9;
 
+/** Una etiqueta con menos posts que esto lleva noindex y queda fuera del sitemap. */
+export const MIN_POSTS_TO_INDEX_TAG = 3;
+
 export function getPublishedBlogsPage(page = 1, limit = BLOG_POSTS_PER_PAGE) {
   return fetchBlogApi({
     public: "true",

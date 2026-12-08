@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
-import { getBlogSiteUrl, getPublishedBlogs, type BlogPost } from "@/lib/blog";
+import {
+  getBlogSiteUrl,
+  getPublishedBlogs,
+  MIN_POSTS_TO_INDEX_TAG,
+  type BlogPost,
+} from "@/lib/blog";
 
 function postDate(post: BlogPost) {
   const date = new Date(post.updatedAt || post.createdAt);
@@ -15,12 +20,9 @@ function keepLatest(map: Map<string, Date>, key: string, date: Date | null) {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getBlogSiteUrl();
 
-  let posts: BlogPost[] = [];
-  try {
-    posts = await getPublishedBlogs();
-  } catch {
-    posts = [];
-  }
+  // Sin try/catch a propósito: si el CMS falla, el error se propaga y Next
+  // sigue sirviendo el último sitemap bueno en vez de uno sin posts.
+  const posts: BlogPost[] = await getPublishedBlogs();
 
   const latestPostDate = posts.reduce<Date | null>((latest, post) => {
     const date = postDate(post);
@@ -30,11 +32,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const categories = new Map<string, Date>();
   const tags = new Map<string, Date>();
+  const tagCounts = new Map<string, number>();
 
   for (const post of posts) {
     const date = postDate(post);
     for (const category of post.blogcategory || []) keepLatest(categories, category, date);
-    for (const tag of post.tags || []) keepLatest(tags, tag, date);
+    for (const tag of post.tags || []) {
+      keepLatest(tags, tag, date);
+      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+    }
   }
 
   return [
@@ -61,11 +67,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
-    ...[...tags].map(([slug, lastModified]) => ({
+    ...[...tags]
+      .filter(([slug]) => (tagCounts.get(slug) || 0) >= MIN_POSTS_TO_INDEX_TAG)
+      .map(([slug, lastModified]) => ({
       url: `${siteUrl}/blog/etiqueta/${encodeURIComponent(slug)}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
+    { url: `${siteUrl}/privacy`, changeFrequency: "yearly" as const, priority: 0.2 },
+    { url: `${siteUrl}/terms`, changeFrequency: "yearly" as const, priority: 0.2 },
   ];
 }
