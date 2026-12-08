@@ -16,6 +16,8 @@ import {
   getBlogUrl,
   getCategoryLabel,
   getFirstMarkdownImage,
+  getKnownCategories,
+  getKnownTags,
   getPublishedBlogBySlug,
   getPublishedBlogsByCategory,
   getPublishedBlogsPage,
@@ -79,7 +81,8 @@ export default async function BlogPostPage({ params }: Params) {
   const content = getFirstMarkdownImage(post.description)
     ? removeFirstMarkdownImage(post.description)
     : post.description;
-  const category = post.blogcategory?.[0];
+  const category = getKnownCategories(post)[0];
+  const knownTags = getKnownTags(post);
   const siteUrl = getBlogSiteUrl();
   const articleUrl = `${siteUrl}${getBlogUrl(post.slug)}`;
   const relatedPosts = await getRelatedPosts(post.slug, category);
@@ -96,7 +99,7 @@ export default async function BlogPostPage({ params }: Params) {
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
     ...(image ? { image: [{ "@type": "ImageObject", url: image }] } : {}),
     ...(category ? { articleSection: getCategoryLabel(category) } : {}),
-    ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+    ...(knownTags.length ? { keywords: knownTags.join(", ") } : {}),
     author: { "@type": "Organization", name: "Zentt", url: siteUrl },
     publisher: {
       "@type": "Organization",
@@ -199,10 +202,10 @@ export default async function BlogPostPage({ params }: Params) {
           )}
           <div className="mt-10"><BlogMarkdown content={content} /></div>
 
-          {post.tags && post.tags.length > 0 && (
+          {knownTags.length > 0 && (
             <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-border pt-8">
               <span className="text-sm font-semibold text-foreground">Etiquetas:</span>
-              {post.tags.map((tag) => (
+              {knownTags.map((tag) => (
                 <Link
                   key={tag}
                   href={`/blog/etiqueta/${encodeURIComponent(tag)}`}

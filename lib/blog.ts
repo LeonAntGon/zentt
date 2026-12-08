@@ -174,7 +174,13 @@ export function getBlogSiteUrl() {
   return (process.env.NEXT_PUBLIC_PUBLIC_SITE_URL || "https://zentt.agency").replace(/\/$/, "");
 }
 
-/** Taxonomía pública del blog (misma que ofrece el editor del CMS). */
+/**
+ * Taxonomía pública del blog.
+ *
+ * DEBE ser idéntica (mismos slugs) a BLOG_CATEGORIES / BLOG_TAGS de
+ * `blog-sistem/zentt-blog-admin/lib/taxonomy.js` (repo zentt-blog-sistem), que es
+ * lo que ofrece el editor del CMS. Si cambiás una lista, cambiá la otra.
+ */
 export const BLOG_CATEGORIES = [
   { slug: "gestion-de-reservas", label: "Gestión de reservas" },
   { slug: "marketing-para-alojamientos", label: "Marketing para alojamientos" },
@@ -236,6 +242,16 @@ export function isKnownCategory(slug: string) {
 
 export function isKnownTag(slug: string) {
   return Object.prototype.hasOwnProperty.call(BLOG_TAG_LABELS, slug);
+}
+
+/** Categorías del post que el frontend conoce; ignora valores desconocidos. */
+export function getKnownCategories(post: Pick<BlogPost, "blogcategory">) {
+  return (post.blogcategory || []).filter(isKnownCategory);
+}
+
+/** Etiquetas del post que el frontend conoce; ignora valores desconocidos. */
+export function getKnownTags(post: Pick<BlogPost, "tags">) {
+  return (post.tags || []).filter(isKnownTag);
 }
 
 export function getCategoryLabel(category: string) {

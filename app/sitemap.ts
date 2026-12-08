@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import {
   getBlogSiteUrl,
+  getKnownCategories,
+  getKnownTags,
   getPublishedBlogs,
   MIN_POSTS_TO_INDEX_TAG,
   type BlogPost,
@@ -36,8 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const post of posts) {
     const date = postDate(post);
-    for (const category of post.blogcategory || []) keepLatest(categories, category, date);
-    for (const tag of post.tags || []) {
+    for (const category of getKnownCategories(post)) keepLatest(categories, category, date);
+    for (const tag of getKnownTags(post)) {
       keepLatest(tags, tag, date);
       tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
     }

@@ -4,6 +4,8 @@ import {
   getBlogCoverImage,
   getBlogExcerpt,
   getBlogUrl,
+  getKnownCategories,
+  getKnownTags,
   getCategoryLabel,
   getTagLabel,
 } from "@/lib/blog";
@@ -11,8 +13,8 @@ import type { BlogPost } from "@/lib/blog";
 
 export function BlogCard({ post }: { post: BlogPost }) {
   const image = getBlogCoverImage(post);
-  const category = post.blogcategory?.[0];
-  const tag = post.tags?.[0];
+  const category = getKnownCategories(post)[0];
+  const tag = getKnownTags(post)[0];
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
