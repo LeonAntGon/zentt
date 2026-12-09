@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/assets/logo-for-ico.png", type: "image/png" }],
-    apple: [{ url: "/assets/logo-for-ico.png", type: "image/png" }],
+    icon: [{ url: "/assets/logo-for-ico.png", type: "image/jpeg" }],
+    apple: [{ url: "/assets/logo-for-ico.png", type: "image/jpeg" }],
   },
   openGraph: {
     type: "website",
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
       "Dejá de regalarle comisiones a Booking y Airbnb. Tu página de reservas directas, conectada a WhatsApp, llave en mano y con pago único.",
     images: [
       {
-        url: "/assets/nueva-og-image.png",
+        url: "/assets/zentt-og.jpg",
         width: 1200,
         height: 630,
-        type: "image/png",
+        type: "image/jpeg",
         alt: "Zentt",
       },
     ],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Zentt — Páginas de reservas directas para alojamientos",
     description:
       "Dejá de regalarle comisiones a Booking y Airbnb. Tu página de reservas directas, conectada a WhatsApp, llave en mano y con pago único.",
-    images: ["/assets/nueva-og-image.png"],
+    images: ["/assets/zentt-og.jpg"],
   },
 };
 
