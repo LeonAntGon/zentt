@@ -13,7 +13,7 @@
  * `tomados` al número real de esa semana.
  */
 export const cupos = {
-  tomados: 0,
+  tomados: 1,
   total: 4,
 } as const;
 
