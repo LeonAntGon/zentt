@@ -6,7 +6,8 @@ import { ArrowLeft, CalendarDays, Clock3 } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { BlogMarkdown } from "@/components/blog/BlogMarkdown";
+import { BlogMarkdown, BlogToc, extractHeadings } from "@/components/blog/BlogMarkdown";
+import { blogAuthor } from "@/config/blogAuthor";
 import { buildSocialMetadata } from "@/lib/seo";
 import {
   getBlogCoverImage,
@@ -87,6 +88,19 @@ export default async function BlogPostPage({ params }: Params) {
   const articleUrl = `${siteUrl}${getBlogUrl(post.slug)}`;
   const relatedPosts = await getRelatedPosts(post.slug, category);
 
+  const authorJsonLd = blogAuthor.nombre
+    ? {
+        "@type": "Person",
+        name: blogAuthor.nombre,
+        url: siteUrl,
+        ...(blogAuthor.foto ? { image: blogAuthor.foto.startsWith("http") ? blogAuthor.foto : `${siteUrl}${blogAuthor.foto}` } : {}),
+        ...(blogAuthor.cargo ? { jobTitle: blogAuthor.cargo } : {}),
+        ...(blogAuthor.redes.length ? { sameAs: blogAuthor.redes } : {}),
+        worksFor: { "@type": "Organization", name: "Zentt", url: siteUrl },
+      }
+    : { "@type": "Organization", name: "Zentt", url: siteUrl };
+  const headings = extractHeadings(content);
+
   const articleJsonLd = {
     "@type": "BlogPosting",
     "@id": `${articleUrl}#article`,
@@ -100,7 +114,7 @@ export default async function BlogPostPage({ params }: Params) {
     ...(image ? { image: [{ "@type": "ImageObject", url: image }] } : {}),
     ...(category ? { articleSection: getCategoryLabel(category) } : {}),
     ...(knownTags.length ? { keywords: knownTags.join(", ") } : {}),
-    author: { "@type": "Organization", name: "Zentt", url: siteUrl },
+    author: authorJsonLd,
     publisher: {
       "@type": "Organization",
       name: "Zentt",
@@ -200,7 +214,20 @@ export default async function BlogPostPage({ params }: Params) {
               decoding="async"
             />
           )}
+          {headings.length > 0 && <div className="mt-10"><BlogToc headings={headings} /></div>}
           <div className="mt-10"><BlogMarkdown content={content} /></div>
+
+          {blogAuthor.nombre && (
+            <aside aria-label="Sobre el autor" className="mt-12 flex items-center gap-4 rounded-2xl border border-border bg-slate-50 p-5">
+              {blogAuthor.foto && <img src={blogAuthor.foto} alt={blogAuthor.nombre} width={64} height={64} className="size-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />}
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-700">Escrito por</p>
+                <p className="text-lg font-bold text-primary">{blogAuthor.nombre}</p>
+                {blogAuthor.cargo && <p className="text-sm text-muted-foreground">{blogAuthor.cargo}</p>}
+                {blogAuthor.bio && <p className="mt-1 text-sm text-muted-foreground">{blogAuthor.bio}</p>}
+              </div>
+            </aside>
+          )}
 
           {knownTags.length > 0 && (
             <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-border pt-8">

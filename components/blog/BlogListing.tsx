@@ -17,6 +17,8 @@ export function BlogListing({
   categories,
   currentPage = 1,
   hasNext = false,
+  totalPages,
+  totalPosts,
   basePath = "/blog",
 }: {
   posts: BlogPost[];
@@ -26,6 +28,8 @@ export function BlogListing({
   categories?: readonly CategoryLink[];
   currentPage?: number;
   hasNext?: boolean;
+  totalPages?: number;
+  totalPosts?: number;
   basePath?: string;
 }) {
   const showPagination = currentPage > 1 || hasNext;
@@ -102,7 +106,10 @@ export function BlogListing({
             ) : (
               <span />
             )}
-            <span className="text-sm text-muted-foreground">Página {currentPage}</span>
+            <span className="text-sm text-muted-foreground">
+              Página {currentPage}{totalPages ? ` de ${totalPages}` : ""}
+              {totalPosts ? ` · ${totalPosts} ${totalPosts === 1 ? "artículo" : "artículos"}` : ""}
+            </span>
             {hasNext ? (
               <Link
                 href={pageHref(basePath, currentPage + 1)}

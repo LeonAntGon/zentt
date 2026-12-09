@@ -103,6 +103,11 @@ export function getPublishedBlogsPage(page = 1, limit = BLOG_POSTS_PER_PAGE) {
   });
 }
 
+/** Total real de posts publicados (para "Página X de Y"). */
+export async function getPublishedBlogsCount() {
+  return (await getPublishedBlogs()).length;
+}
+
 export function getPublishedBlogBySlug(slug: string) {
   return fetchBlogApi({ public: "true", slug });
 }

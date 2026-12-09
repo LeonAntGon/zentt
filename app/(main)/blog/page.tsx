@@ -6,6 +6,7 @@ import { buildSocialMetadata } from "@/lib/seo";
 import {
   BLOG_CATEGORIES,
   BLOG_POSTS_PER_PAGE,
+  getPublishedBlogsCount,
   getPublishedBlogsPage,
 } from "@/lib/blog";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const page = parsePage(rawPage);
   const url = page > 1 ? `/blog?page=${page}` : "/blog";
   return {
-    title: "Blog de Zentt | Reservas directas y marketing para alojamientos",
+    title: `Blog de Zentt | Reservas directas y marketing para alojamientos${page > 1 ? ` · Página ${page}` : ""}`,
     description:
       "Estrategias de reservas directas, marketing y presencia digital para alojamientos turísticos.",
     alternates: { canonical: url },
@@ -38,7 +39,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function BlogPage({ searchParams }: Props) {
   const { page: rawPage } = await searchParams;
   const page = parsePage(rawPage);
-  const posts = await getPublishedBlogsPage(page);
+  const [posts, total] = await Promise.all([getPublishedBlogsPage(page), getPublishedBlogsCount()]);
+  const totalPages = Math.max(1, Math.ceil(total / BLOG_POSTS_PER_PAGE));
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
@@ -46,7 +48,9 @@ export default async function BlogPage({ searchParams }: Props) {
         posts={posts}
         categories={BLOG_CATEGORIES}
         currentPage={page}
-        hasNext={posts.length === BLOG_POSTS_PER_PAGE}
+        hasNext={page < totalPages}
+        totalPages={totalPages}
+        totalPosts={total}
         basePath="/blog"
       />
       <Footer />
