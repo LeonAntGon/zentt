@@ -95,6 +95,18 @@ export const BLOG_POSTS_PER_PAGE = 9;
 /** Una etiqueta con menos posts que esto lleva noindex y queda fuera del sitemap. */
 export const MIN_POSTS_TO_INDEX_TAG = 3;
 
+/** Una categoría con menos posts que esto lleva noindex y queda fuera del sitemap. */
+export const MIN_POSTS_TO_INDEX_CATEGORY = 3;
+
+/**
+ * Posts de prueba (slug o título con test/prueba/demo/lorem/ejemplo/borrador).
+ * Quedan fuera del sitemap y con noindex hasta que haya contenido real.
+ */
+const TEST_POST_RE = /(^|[^a-z0-9])(test|testing|prueba|pruebas|demo|lorem|ipsum|ejemplo|sample|dummy|borrador)([^a-z0-9]|$)/i;
+export function isTestPost(post: Pick<BlogPost, "slug" | "title">) {
+  return TEST_POST_RE.test(post.slug || "") || TEST_POST_RE.test(post.title || "");
+}
+
 export function getPublishedBlogsPage(page = 1, limit = BLOG_POSTS_PER_PAGE) {
   return fetchBlogApi({
     public: "true",

@@ -10,6 +10,8 @@ import {
   getCategoryLabel,
   getPublishedBlogsByCategory,
   isKnownCategory,
+  isTestPost,
+  MIN_POSTS_TO_INDEX_CATEGORY,
 } from "@/lib/blog";
 
 type Params = { params: Promise<{ category: string }> };
@@ -32,7 +34,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     ...buildSocialMetadata({ title, description, url }),
-    robots: posts.length > 0 ? undefined : { index: false, follow: true },
+    robots:
+      posts.filter((post) => !isTestPost(post)).length >= MIN_POSTS_TO_INDEX_CATEGORY
+        ? undefined
+        : { index: false, follow: true },
   };
 }
 

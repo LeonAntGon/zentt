@@ -23,6 +23,7 @@ import {
   getPublishedBlogsByCategory,
   getPublishedBlogsPage,
   getTagLabel,
+  isTestPost,
   removeFirstMarkdownImage,
   type BlogPost,
 } from "@/lib/blog";
@@ -60,6 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${title} | Blog de Zentt`,
     description,
     alternates: { canonical: getBlogUrl(post.slug) },
+    robots: isTestPost(post) ? { index: false, follow: false } : undefined,
     ...buildSocialMetadata({
       type: "article",
       title,

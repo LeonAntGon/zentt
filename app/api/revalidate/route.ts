@@ -42,6 +42,7 @@ export async function POST(request: NextRequest) {
   revalidateTag(BLOG_CACHE_TAG);
   // ...y las rutas concretas (más fiable que un patrón dinámico con el grupo (main)).
   revalidatePath("/blog");
+  revalidatePath("/blog/[slug]", "page");
   for (const category of BLOG_CATEGORIES) {
     revalidatePath(`/blog/categoria/${category.slug}`);
   }
