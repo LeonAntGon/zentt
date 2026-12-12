@@ -33,7 +33,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "¿Hay que pagar todos los meses?",
-    a: "No. Pago único. Desde el segundo año, una renovación anual opcional de hosting y dominio.",
+    a: "No. Tu web se paga una sola vez. Lo único que vas a renovar cada tanto es el dominio, que es la dirección de tu página en internet.",
   },
 ];
 

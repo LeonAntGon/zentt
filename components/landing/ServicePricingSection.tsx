@@ -118,7 +118,7 @@ const ServicePricingSection = () => {
               </Button>
 
               <p className="mt-3 text-center text-xs text-slate-700">
-                Renovación anual opcional (hosting y dominio): $180.000.
+                Después, lo único que renovás cada tanto es tu dominio.
               </p>
             </article>
           </Reveal>
