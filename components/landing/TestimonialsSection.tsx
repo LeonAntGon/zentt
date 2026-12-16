@@ -1,4 +1,4 @@
-import { ArrowUpRight, Quote, Star } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/landing/Reveal";
 import { perfil } from "@/config/perfil";
@@ -43,13 +43,17 @@ function Stars() {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
+const avatarColors = ["#2E6B2E", "#1A73E8", "#B3261E", "#7B1FA2", "#E8710A"];
+
+function GoogleLogo() {
+  return (
+    <svg viewBox="0 0 48 48" width={24} height={24} role="img" aria-label="Google">
+      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z" />
+      <path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z" />
+      <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
+    </svg>
+  );
 }
 
 export function TestimonialsSection() {
@@ -70,35 +74,26 @@ export function TestimonialsSection() {
         </Reveal>
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((review) => (
+          {reviews.map((review, index) => (
             <figure
               key={review.name}
-              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-7"
+              className="flex h-full flex-col rounded-2xl bg-[#F1F1F1] p-6 shadow-sm lg:p-7"
             >
-              <div className="flex items-center justify-between">
-                <Stars />
-                <Quote size={22} className="text-[#184E77]/30" aria-hidden />
-              </div>
-              <blockquote className="mt-4 flex-1 text-base leading-relaxed text-slate-800">
-                “{review.text}”
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-border/60 pt-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#184E77]/10 text-xs font-bold text-[#184E77]">
-                  {initials(review.name)}
+              <div className="flex items-start gap-3">
+                <span
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-medium text-white"
+                  style={{ backgroundColor: avatarColors[index % avatarColors.length] }}
+                  aria-hidden
+                >
+                  {review.name.charAt(0).toLowerCase()}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold leading-snug text-foreground">
+                  <span className="block text-base font-bold leading-snug text-slate-900">
                     {review.name}
-                    {review.role ? (
-                      <span className="font-normal text-slate-700">
-                        {" "}
-                        · {review.role}
-                      </span>
-                    ) : null}
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-700">
-                    Reseña de Google
-                  </span>
+                  {review.role ? (
+                    <span className="block text-sm text-slate-600">{review.role}</span>
+                  ) : null}
                 </span>
                 <a
                   href={googleUrl ?? "#resenas"}
@@ -106,15 +101,34 @@ export function TestimonialsSection() {
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
                   aria-label={`Ver en Google la reseña de ${review.name}`}
-                  className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-1 text-sm font-semibold text-[#184E77] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Ver en Google
-                  <ArrowUpRight size={14} aria-hidden />
+                  <GoogleLogo />
                 </a>
-              </figcaption>
+              </div>
+              <div className="mt-3 flex items-center gap-2">
+                <Stars />
+                <BadgeCheck size={18} className="fill-[#4285F4] text-white" aria-label="Reseña verificada" />
+              </div>
+              <blockquote className="mt-3 flex-1 text-base leading-relaxed text-slate-900">
+                {review.text}
+              </blockquote>
             </figure>
           ))}
         </div>
+        {googleUrl ? (
+          <div className="mt-10 text-center">
+            <a
+              href={googleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-[#184E77] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Ver todas las reseñas en Google Maps
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          </div>
+        ) : null}
       </div>
     </section>
   );
