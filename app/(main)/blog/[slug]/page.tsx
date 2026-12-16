@@ -219,18 +219,6 @@ export default async function BlogPostPage({ params }: Params) {
           {headings.length > 0 && <div className="mt-10"><BlogToc headings={headings} /></div>}
           <div className="mt-10"><BlogMarkdown content={content} /></div>
 
-          {blogAuthor.nombre && (
-            <aside aria-label="Sobre el autor" className="mt-12 flex items-center gap-4 rounded-2xl border border-border bg-slate-50 p-5">
-              {blogAuthor.foto && <img src={blogAuthor.foto} alt={blogAuthor.nombre} width={64} height={64} className="size-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />}
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-sky-700">Escrito por</p>
-                <p className="text-lg font-bold text-primary">{blogAuthor.nombre}</p>
-                {blogAuthor.cargo && <p className="text-sm text-muted-foreground">{blogAuthor.cargo}</p>}
-                {blogAuthor.bio && <p className="mt-1 text-sm text-muted-foreground">{blogAuthor.bio}</p>}
-              </div>
-            </aside>
-          )}
-
           {knownTags.length > 0 && (
             <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-border pt-8">
               <span className="text-sm font-semibold text-foreground">Etiquetas:</span>

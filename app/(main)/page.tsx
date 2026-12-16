@@ -9,6 +9,7 @@ import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import { HowWeWorkSection } from "@/components/landing/HowWeWorkSection";
 import { PaybackCalculator } from "@/components/landing/PaybackCalculator";
 import ServicePricingSection from "@/components/landing/ServicePricingSection";
+import { BlogSection } from "@/components/landing/BlogSection";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
 import { MobileStickyCta } from "@/components/landing/MobileStickyCta";
@@ -33,6 +34,8 @@ const landingVars = {
   "--muted-foreground": "215 25% 30%",
 } as CSSProperties;
 
+export const revalidate = 300;
+
 export default function HomePage() {
   return (
     <div
@@ -53,6 +56,7 @@ export default function HomePage() {
         <HowWeWorkSection />
         <PaybackCalculator />
         <ServicePricingSection />
+        <BlogSection />
         <FaqSection />
         <FinalCtaSection />
         <Footer />
