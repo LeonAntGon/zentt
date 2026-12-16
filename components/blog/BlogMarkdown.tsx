@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { BlogToc } from "./BlogToc";
+
+export { BlogToc };
 
 export type BlogHeading = { id: string; text: string; level: 2 | 3 };
 
@@ -56,7 +59,7 @@ function inlineMarkdown(value: string, keyPrefix: string): ReactNode[] {
   let index = 0;
   while ((match = tokens.exec(value))) {
     if (match.index > cursor) result.push(value.slice(cursor, match.index));
-    if (match[1]) {
+    if (match[3] !== undefined) {
       const width = match[4] ? Number(match[4]) : 1200;
       const height = match[5] ? Number(match[5]) : 675;
       result.push(<img key={`${keyPrefix}-img-${index}`} src={match[3]} alt={match[2] || "Imagen del artículo"} width={width} height={height} loading="lazy" decoding="async" />);
@@ -184,22 +187,6 @@ function markdownBlocks(content: string): ReactNode[] {
   flushList();
   if (code) blocks.push(<pre key="code-last"><code>{code.join("\n")}</code></pre>);
   return blocks;
-}
-
-export function BlogToc({ headings }: { headings: BlogHeading[] }) {
-  if (headings.filter((h) => h.level === 2).length < 3) return null;
-  return (
-    <nav aria-label="Índice del artículo" className="rounded-2xl border border-sky-100 bg-sky-50/60 p-6">
-      <p className="text-sm font-bold uppercase tracking-[0.14em] text-sky-800">En este artículo</p>
-      <ol className="mt-4 space-y-2 text-[0.95rem]">
-        {headings.map((h) => (
-          <li key={h.id} className={h.level === 3 ? "ml-5" : undefined}>
-            <a href={`#${h.id}`} className="text-slate-700 hover:text-sky-700 hover:underline">{h.text}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
 }
 
 export function BlogMarkdown({ content }: { content: string }) {
