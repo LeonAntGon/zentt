@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useEmailVerify } from "@/components/dashboard/EmailVerify";
 import { PageContainer } from "@/components/dashboard/PageContainer";
+import { getPublicDisplayUrl } from "@/lib/publicSite";
 
 export default function PerfilPage() {
   const { user, checkCurrentUser, logout } = useAuth();
@@ -141,12 +142,10 @@ export default function PerfilPage() {
   const planLabel =
     plan === "complejo" ? "Complejo" : plan === "pro" ? "Pro" : "Gratis";
   const publicPath =
-    user?.profile?.custom_domain?.display_domain ||
-    (user?.profile?.slug
-      ? `zentt.agency/${user.profile.slug}`
-      : user?.username
-        ? `zentt.agency/${user.username}`
-        : "zentt.agency/tu-usuario");
+    getPublicDisplayUrl(
+      user?.profile?.slug || user?.username,
+      user?.profile?.custom_domain?.display_domain
+    ) || "zentt.agency/tu-usuario";
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();

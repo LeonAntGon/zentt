@@ -3,14 +3,26 @@ const configuredPublicSiteUrl =
 
 export const PUBLIC_SITE_URL = configuredPublicSiteUrl.replace(/\/$/, "");
 
+/**
+ * Clientes con web propia hecha aparte (lee sus datos de Zentt): el panel enlaza
+ * a esa web y no a zentt.agency/<slug>. Al pasar a dominio propio, cambiarlo acá.
+ */
+const EXTERNAL_SITES: Record<string, string> = {
+  luzdecielo: "caba-as-luz-de-cielo.vercel.app",
+};
+
+function externalHost(slug?: string | null, customDomain?: string | null): string {
+  return ((slug && EXTERNAL_SITES[slug]) || customDomain || "")
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/\/+$/, "");
+}
+
 export function getPublicSiteUrl(
   slug?: string | null,
   customDomain?: string | null
 ): string {
-  const domain = (customDomain || "")
-    .trim()
-    .replace(/^https?:\/\//i, "")
-    .replace(/\/+$/, "");
+  const domain = externalHost(slug, customDomain);
   if (domain) return `https://${domain}`;
   return slug ? `${PUBLIC_SITE_URL}/${encodeURIComponent(slug)}` : "";
 }
@@ -19,10 +31,7 @@ export function getPublicDisplayUrl(
   slug?: string | null,
   customDomain?: string | null
 ): string {
-  const domain = (customDomain || "")
-    .trim()
-    .replace(/^https?:\/\//i, "")
-    .replace(/\/+$/, "");
+  const domain = externalHost(slug, customDomain);
   if (domain) return domain;
   return slug ? `${PUBLIC_SITE_URL.replace(/^https?:\/\//i, "")}/${slug}` : "";
 }
