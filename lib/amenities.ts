@@ -1,10 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Accessibility,
+  Ambulance,
   Anchor,
   Armchair,
+  Baby,
   Bath,
   BedDouble,
+  BedSingle,
   Car,
   Coffee,
   CookingPot,
@@ -19,14 +22,18 @@ import {
   LifeBuoy,
   Microwave,
   Mountain,
+  MountainSnow,
   PawPrint,
   Refrigerator,
   Sailboat,
   Shirt,
   Ship,
+  ShieldCheck,
   Snowflake,
   Sofa,
   Sun,
+  SunMedium,
+  Tent,
   Thermometer,
   Trees,
   Tv,
@@ -82,7 +89,14 @@ export type AmenityId =
   | "galeria_exterior"
   | "hamacas"
   | "equipo_seguridad"
-  | "warehouse";
+  | "warehouse"
+  | "juegos_ninos"
+  | "seguridad_24hs"
+  | "emergencias_medicas"
+  | "solarium"
+  | "quincho"
+  | "cama_marinera"
+  | "vista_valle";
 
 export type AmenityCategoryId =
   | "basicos"
@@ -203,6 +217,13 @@ export const AMENITY_OPTIONS: AmenityOption[] = [
     keywords: ["congelador", "heladera"],
   },
   {
+    id: "cama_marinera",
+    label: "Cama marinera",
+    icon: BedSingle,
+    category: "ambientes",
+    keywords: ["cucheta", "litera", "cama extra"],
+  },
+  {
     id: "vajilla",
     label: "Vajilla y utensilios",
     icon: Utensils,
@@ -316,6 +337,48 @@ export const AMENITY_OPTIONS: AmenityOption[] = [
     label: "Galpón / depósito",
     icon: Warehouse,
     category: "predio",
+  },
+  {
+    id: "juegos_ninos",
+    label: "Juegos para niños",
+    icon: Baby,
+    category: "predio",
+    keywords: ["plaza", "hamacas", "toboganes", "chicos"],
+  },
+  {
+    id: "seguridad_24hs",
+    label: "Seguridad las 24 horas",
+    icon: ShieldCheck,
+    category: "predio",
+    keywords: ["vigilancia", "guardia", "cámaras"],
+  },
+  {
+    id: "emergencias_medicas",
+    label: "Ambulancia y médico",
+    icon: Ambulance,
+    category: "predio",
+    keywords: ["emergencia", "doctor", "salud"],
+  },
+  {
+    id: "solarium",
+    label: "Solárium",
+    icon: SunMedium,
+    category: "predio",
+    keywords: ["reposeras", "pileta", "sol"],
+  },
+  {
+    id: "quincho",
+    label: "Quincho",
+    icon: Tent,
+    category: "predio",
+    keywords: ["parrillero", "asador techado"],
+  },
+  {
+    id: "vista_valle",
+    label: "Vista al valle / sierras",
+    icon: MountainSnow,
+    category: "predio",
+    keywords: ["panorámica", "sierras", "montaña", "atardecer"],
   },
   // Extras
   {
