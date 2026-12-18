@@ -18,7 +18,7 @@ import { toast } from "sonner";
 import api from "@/lib/api";
 import { fetchPage } from "@/lib/paginated";
 import type { Reserva } from "@/types/cabin";
-import { formatMoneyARS } from "@/lib/pricing";
+import { formatTotal } from "@/lib/pricing";
 import { ConfirmActionModal } from "@/components/dashboard/ConfirmActionModal";
 
 type ReservationFilter = "pendientes" | "confirmadas" | "todas";
@@ -375,7 +375,7 @@ export function ReservationsPanel() {
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                     <p className="text-sm font-bold text-slate-900">
-                      {formatMoneyARS(Number(reserva.total_reserva || 0))}
+                      {formatTotal(Number(reserva.total_reserva || 0))}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {reserva.estado === "pendiente" && (

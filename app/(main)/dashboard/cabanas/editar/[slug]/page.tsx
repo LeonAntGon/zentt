@@ -46,6 +46,7 @@ import {
 } from "@/components/dashboard/FormSectionNav";
 import { FormStickySaveBar } from "@/components/dashboard/FormStickySaveBar";
 import type { PrecioPorFecha, TarifaOcupacion } from "@/types/cabin";
+import { PrecioBaseEstado, PrecioBaseLabel } from "@/components/dashboard/PrecioBaseField";
 import { serializeTarifaOcupacion } from "@/lib/pricing";
 import { toast } from "sonner";
 
@@ -174,8 +175,8 @@ export default function EditCabanaPage() {
     const precioNum = Number(formData.precio);
     if (!formData.precio.toString().trim()) {
       next.precio = "Definí el precio base por noche.";
-    } else if (Number.isNaN(precioNum) || precioNum <= 0) {
-      next.precio = "El precio debe ser mayor a 0.";
+    } else if (Number.isNaN(precioNum) || precioNum < 0) {
+      next.precio = "El precio no puede ser negativo. Usá 0 para «a consultar».";
     }
     const capNum = Number(formData.capacidad);
     if (!formData.capacidad || Number.isNaN(capNum) || capNum <= 0) {
@@ -187,7 +188,7 @@ export default function EditCabanaPage() {
   const missingCount = useMemo(() => {
     let n = 0;
     if (!formData.nombre.trim() || formData.nombre.trim().length < 3) n++;
-    if (!String(formData.precio).trim() || Number(formData.precio) <= 0) n++;
+    if (!String(formData.precio).trim() || Number(formData.precio) < 0) n++;
     if (!formData.capacidad || Number(formData.capacidad) <= 0) n++;
     return n;
   }, [formData.nombre, formData.precio, formData.capacidad]);
@@ -616,9 +617,7 @@ export default function EditCabanaPage() {
                   )}
                 </div>
                 <div>
-                  <label className={cabanaLabelClass} htmlFor="precio">
-                    Precio Base ($) <span className="text-red-500">*</span>
-                  </label>
+                  <PrecioBaseLabel />
                   <input
                     id="precio"
                     type="number"
@@ -634,6 +633,7 @@ export default function EditCabanaPage() {
                     aria-invalid={Boolean(errors.precio)}
                     aria-describedby={errors.precio ? "err-precio" : undefined}
                   />
+                  <PrecioBaseEstado value={formData.precio} />
                   {errors.precio && (
                     <p
                       id="err-precio"

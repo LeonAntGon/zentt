@@ -8,6 +8,8 @@ import api from "@/lib/api";
 import { getMediaUrl } from "@/lib/media";
 import {
   estimateStayTotalForGuests,
+  formatTotal,
+  sinPrecio,
   formatMoneyARS,
   nightsCountInclusive,
   toExclusiveCheckout,
@@ -161,6 +163,7 @@ export function CabinDetailClient({
   const guestCount = formData.adultos + formData.ninos;
 
   const precioDesde = useMemo(() => {
+    if (sinPrecio(cabana?.precio)) return 0;
     const values = (cabana?.tarifas_ocupacion || [])
       .map((tarifa) =>
         Number(tarifa.precio_noche_semana ?? tarifa.precio_noche_finde ?? 0)
@@ -484,15 +487,21 @@ export function CabinDetailClient({
             >
               {/* Price */}
               <div className="mb-5">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-xs font-medium text-slate-400">
-                    Desde
-                  </span>
-                  <span className="text-3xl font-bold text-slate-900">
-                    {formatMoneyARS(precioDesde)}
-                  </span>
-                  <span className="text-sm text-slate-400">/ noche</span>
-                </div>
+                {precioDesde > 0 ? (
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-xs font-medium text-slate-400">
+                      Desde
+                    </span>
+                    <span className="text-3xl font-bold text-slate-900">
+                      {formatMoneyARS(precioDesde)}
+                    </span>
+                    <span className="text-sm text-slate-400">/ noche</span>
+                  </div>
+                ) : (
+                  <p className="text-2xl font-bold text-slate-900">
+                    Precio a consultar
+                  </p>
+                )}
               </div>
 
               {/* Calendar */}
@@ -545,8 +554,9 @@ export function CabinDetailClient({
                   </span>
                 </div>
                 <p className="mt-2 px-1 text-[10px] text-slate-400">
-                  Elegí llegada y salida. El total se calcula al final según la
-                  cantidad de huéspedes y la tarifa vigente.
+                  {precioDesde > 0
+                    ? "Elegí llegada y salida. El total se calcula al final según la cantidad de huéspedes y la tarifa vigente."
+                    : "Elegí llegada y salida. El anfitrión te confirma el precio."}
                 </p>
 
                 {rangeHasConflict && (
@@ -574,11 +584,12 @@ export function CabinDetailClient({
                     {guestCount} {guestCount === 1 ? "huésped" : "huéspedes"}
                   </p>
                   <p className="text-xl font-bold text-slate-900">
-                    {formatMoneyARS(estimado)}
+                    {formatTotal(estimado)}
                   </p>
                   <p className="text-[11px] text-slate-400">
-                    Incluye la tarifa por ocupación y promociones vigentes. El
-                    anfitrión confirma el total final y la forma de pago.
+                    {estimado > 0
+                      ? "Incluye la tarifa por ocupación y promociones vigentes. El anfitrión confirma el total final y la forma de pago."
+                      : "El anfitrión te confirma el precio y la forma de pago."}
                   </p>
                 </div>
               )}

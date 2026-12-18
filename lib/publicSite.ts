@@ -8,7 +8,9 @@ export const PUBLIC_SITE_URL = configuredPublicSiteUrl.replace(/\/$/, "");
  * a esa web y no a zentt.agency/<slug>. Al pasar a dominio propio, cambiarlo acá.
  */
 const EXTERNAL_SITES: Record<string, string> = {
-  luzdecielo: "caba-as-luz-de-cielo.vercel.app",
+  // Dominio de muestra hasta que el cliente lo compre; la web real hoy está
+  // en caba-as-luz-de-cielo.vercel.app.
+  luzdecielo: "cabanasluzdecielo.com",
 };
 
 function externalHost(slug?: string | null, customDomain?: string | null): string {

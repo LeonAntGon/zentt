@@ -5,6 +5,7 @@ import api from "@/lib/api";
 import { Calendar } from "@/components/ui/calendar";
 import {
   effectiveNightPrice,
+  sinPrecio,
   formatMoneyARS,
   toISODate,
   type PriceSource,
@@ -319,12 +320,19 @@ export function CabinAvailabilityCalendar({
             </span>
           </div>
           <p className="mt-2 px-1 text-[11px] text-slate-400">
-            Los precios se ven al seleccionar una noche, no en cada fecha.
+            {sinPrecio(precioBase)
+              ? "Precio base en 0: no se calculan precios."
+              : "Los precios se ven al seleccionar una noche, no en cada fecha."}
           </p>
         </div>
 
         <div className="lg:col-span-2">
-          {selected ? (
+          {sinPrecio(precioBase) ? (
+            <div className="flex h-full min-h-[180px] items-center justify-center rounded-xl border border-dashed border-amber-200 bg-amber-50 px-4 text-center text-sm text-amber-800">
+              Este alojamiento está como «precio a consultar». Para cargar precios
+              por noche, poné un precio base mayor a 0.
+            </div>
+          ) : selected ? (
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 Noche seleccionada

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Mensaje, Reserva } from "@/types/cabin";
-import { formatMoneyARS, nightsCount } from "@/lib/pricing";
+import { formatMoneyARS, nightsCount, formatTotal } from "@/lib/pricing";
 import { parseISO, isWithinInterval, startOfDay } from "date-fns";
 import {
   CheckCircle2,
@@ -252,7 +252,7 @@ export function ActionPanel({
                       {n} {n === 1 ? "noche" : "noches"}
                     </p>
                     <p className="mt-1.5 text-sm font-bold text-slate-800">
-                      {formatMoneyARS(Number(r.total_reserva))}
+                      {formatTotal(Number(r.total_reserva))}
                     </p>
                     {r.notas ? (
                       <p className="mt-1 text-[11px] leading-snug text-slate-500">

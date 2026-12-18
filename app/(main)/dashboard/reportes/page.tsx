@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import api from "@/lib/api";
 import { useMonthWindowData } from "@/lib/useMonthWindowData";
 import { Cabana, Reserva } from "@/types/cabin";
-import { formatMoneyARS, nightsCount } from "@/lib/pricing";
+import { formatMoneyARS, nightsCount, formatTotal } from "@/lib/pricing";
 import {
   endOfMonth,
   format,
@@ -757,7 +757,7 @@ export default function ReportesPage() {
                       </p>
                     </div>
                     <p className="shrink-0 text-sm font-bold text-emerald-600">
-                      {formatMoneyARS(Number(r.total_reserva || 0))}
+                      {formatTotal(Number(r.total_reserva || 0))}
                     </p>
                   </li>
                 ))}

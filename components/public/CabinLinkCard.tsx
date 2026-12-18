@@ -43,12 +43,18 @@ export function CabinLinkCard({
           </p>
         </div>
         <div className="mt-auto flex flex-wrap items-baseline gap-x-1.5 pt-1">
-          <p className="whitespace-nowrap text-lg font-bold tabular-nums text-primary">
-            $ {price.toLocaleString("es-AR")}
-          </p>
-          <span className="whitespace-nowrap text-xs font-normal text-slate-400">
-            / noche
-          </span>
+          {price > 0 ? (
+            <>
+              <p className="whitespace-nowrap text-lg font-bold tabular-nums text-primary">
+                $ {price.toLocaleString("es-AR")}
+              </p>
+              <span className="whitespace-nowrap text-xs font-normal text-slate-400">
+                / noche
+              </span>
+            </>
+          ) : (
+            <p className="text-sm font-semibold text-slate-600">Precio a consultar</p>
+          )}
         </div>
       </div>
       <ChevronRight className="h-5 w-5 shrink-0 self-end text-slate-300 transition-colors group-hover:text-slate-500" />

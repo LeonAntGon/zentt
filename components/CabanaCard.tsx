@@ -89,7 +89,9 @@ export const CabanaCard: React.FC<Props> = ({ cabana, onEdit, onDelete }) => {
               <span>{cabana.capacidad}</span>
             </div>
             <span className="font-bold text-primary">
-              ${cabana.precio} / noche
+              {Number(cabana.precio) > 0
+                ? `$${cabana.precio} / noche`
+                : "Precio a consultar"}
             </span>
           </div>
 

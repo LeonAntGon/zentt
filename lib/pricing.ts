@@ -29,6 +29,16 @@ export function formatMoneyARS(value: number) {
   }).format(value);
 }
 
+/** Precio base 0 = "a consultar": no se publican ni se calculan precios. */
+export function sinPrecio(precioBase: string | number | null | undefined) {
+  return String(precioBase ?? "").trim() !== "" && Number(precioBase) === 0;
+}
+
+/** Total de una reserva; 0 significa que el precio se acuerda aparte. */
+export function formatTotal(value: number) {
+  return value > 0 ? formatMoneyARS(value) : "A consultar";
+}
+
 /** Nights for exclusive checkout [from, to). */
 export function nightsCount(from: Date, to: Date) {
   return Math.max(0, differenceInCalendarDays(to, from));
@@ -191,6 +201,7 @@ export function estimateStayTotalForGuests({
   guests: number;
 }): number {
   if (!from || !lastNight || lastNight < from) return 0;
+  if (sinPrecio(cabana.precio)) return 0;
 
   const nights = eachDayOfInterval({ start: from, end: lastNight });
   const dateOverrides = new Map(

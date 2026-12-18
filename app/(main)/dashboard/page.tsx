@@ -392,9 +392,9 @@ export default function OverviewPage() {
                       </div>
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <p className="text-sm font-bold text-slate-900">
-                          {formatCurrencyCompact(
-                            Number(r.total_reserva || 0)
-                          )}
+                          {Number(r.total_reserva) > 0
+                            ? formatCurrencyCompact(Number(r.total_reserva))
+                            : "A consultar"}
                         </p>
                         <span className="text-[11px] font-semibold text-primary">
                           Ver en calendario →
