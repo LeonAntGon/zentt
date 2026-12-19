@@ -8,12 +8,13 @@ type FeaturedSite = {
   name: string;
   niche: string;
   domain: string;
-  url: string;
+  /** null = todavía sin dirección pública: se muestra sin botón. */
+  url: string | null;
   /** Captura real en celular (390 px de ancho). null = placeholder visible. */
   mobileImage: string | null;
 };
 
-/** Orden intencional: primero las dos cabañas destacadas. */
+/** Orden intencional: primero las cabañas. */
 const featured: FeaturedSite[] = [
   {
     name: "Cabañas La Norita",
@@ -21,6 +22,13 @@ const featured: FeaturedSite[] = [
     domain: "cabanaslanorita.com",
     url: "https://cabanaslanorita.com",
     mobileImage: "/la-norita-mobile.png",
+  },
+  {
+    name: "Cabañas Luz de Cielo",
+    niche: "Cabañas",
+    domain: "cabañasluzdecielo.com",
+    url: "https://www.xn--cabaasluzdecielo-9tb.com/",
+    mobileImage: "/luz-de-cielo-mobile.png",
   },
   {
     name: "Guarida del Zorro",
@@ -92,9 +100,9 @@ export function ClientSitesSection() {
           </p>
         </Reveal>
 
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
           {featured.map((site, i) => (
-            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center">
+            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center sm:last:col-span-2 lg:last:col-span-1">
               <PhoneMockup site={site} />
               <div className="mt-6 text-center">
                 <p className="font-heading text-xl font-bold text-[#0A2342]">
@@ -104,16 +112,22 @@ export function ClientSitesSection() {
                   {site.niche} · {site.domain}
                 </p>
               </div>
-              <a
-                href={site.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Ver sitio de ${site.name} (se abre en otra pestaña)`}
-                className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-xl border-2 border-[#0A2342] px-5 font-heading text-sm font-semibold text-[#0A2342] transition-colors hover:bg-[#0A2342] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                Ver sitio
-                <ArrowUpRight size={16} aria-hidden />
-              </a>
+              {site.url ? (
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ver sitio de ${site.name} (se abre en otra pestaña)`}
+                  className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-xl border-2 border-[#0A2342] px-5 font-heading text-sm font-semibold text-[#0A2342] transition-colors hover:bg-[#0A2342] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Ver sitio
+                  <ArrowUpRight size={16} aria-hidden />
+                </a>
+              ) : (
+                <p className="mt-4 inline-flex h-11 items-center rounded-xl border-2 border-dashed border-slate-300 px-5 font-heading text-sm font-semibold text-slate-700">
+                  Próximamente en línea
+                </p>
+              )}
             </Reveal>
           ))}
         </div>
