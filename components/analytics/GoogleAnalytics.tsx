@@ -42,8 +42,13 @@ export function GoogleAnalytics({ measurementId }: { measurementId?: string }) {
     if (!measurementId || !hasConsent) return;
 
     window.dataLayer = window.dataLayer || [];
+    // gtag.js solo procesa objetos `arguments`; un array (...args) se ignora.
     window.gtag =
-      window.gtag || ((...args: unknown[]) => window.dataLayer.push(args));
+      window.gtag ||
+      function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
 
     if (!window.__zenttGaConfigured) {
       window.gtag("js", new Date());
