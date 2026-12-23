@@ -1,24 +1,23 @@
 import { CtaButton } from "@/components/landing/CtaButton";
-import { SierraPhoto } from "@/components/landing/SierraPhoto";
+import { PaisajeFondo, PaisajeFrente } from "@/components/landing/Paisaje";
 
-/** Cierre. La barra fija de celular se oculta al llegar a #empezar. */
+const ESTRELLAS = [[6, 18], [14, 42], [22, 12], [31, 30], [39, 9], [58, 14], [66, 34], [74, 10], [83, 26], [92, 14], [48, 5], [96, 44], [3, 52]];
+
+/** Cierre: el mismo paisaje de la portada, de noche. La barra fija se oculta acá. */
 export function FinalCtaSection() {
   return (
-    <section id="empezar" className="relative isolate scroll-mt-16 overflow-hidden bg-[#0A2342]">
-      <div className="absolute inset-0 -z-10" aria-hidden>
-        <SierraPhoto className="h-full w-full object-cover object-[50%_20%]" />
-        <div className="absolute inset-0 bg-[#0A2342]/35" />
+    <section id="empezar" className="relative scroll-mt-16 overflow-hidden bg-[#0A2342]">
+      <div aria-hidden>
+        {ESTRELLAS.map(([x, y]) => <span key={`${x}-${y}`} className="absolute h-[3px] w-[3px] rounded-full bg-white/70" style={{ left: `${x}%`, top: `${y}%` }} />)}
       </div>
-      <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 lg:py-36">
-        <div className="max-w-xl rounded-3xl border border-white/25 bg-[#0A2342]/75 p-7 backdrop-blur-md sm:p-10">
-          <h2 className="text-balance font-heading text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl">
-            Mirá cómo quedaría la tuya
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-white">
-            Mandame fotos de tu alojamiento y te preparo una muestra gratis.
-          </p>
-          <CtaButton className="mt-7 w-full focus-visible:outline-white sm:w-auto" />
-        </div>
+      <div className="relative z-10 mx-auto max-w-3xl px-5 pt-20 text-center lg:pt-28">
+        <h2 className="text-balance font-heading text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">Mirá cómo quedaría la tuya</h2>
+        <p className="mx-auto mt-5 max-w-xl text-balance text-lg leading-relaxed text-white/90 sm:text-xl">Mandame fotos de tu alojamiento y te preparo una muestra gratis.</p>
+        <CtaButton className="mt-8 w-full max-w-sm focus-visible:outline-white sm:w-auto sm:px-9" />
+      </div>
+      <div className="relative -mt-6 h-[260px] sm:h-[340px] lg:-mt-16 lg:h-[440px]" aria-hidden>
+        <PaisajeFondo tono="noche" className="absolute inset-x-0 bottom-0 h-full" />
+        <PaisajeFrente tono="noche" suelo="#081C36" className="absolute inset-x-0 -bottom-px h-[110px] lg:h-[180px]" />
       </div>
     </section>
   );

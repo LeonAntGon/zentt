@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@/components/analytics/Analytics";
 import { AboutSection } from "@/components/landing/AboutSection";
+import { BlogSection } from "@/components/landing/BlogSection";
 import { ClientSitesSection } from "@/components/landing/ClientSitesSection";
 import { FaqSection, faqJsonLd } from "@/components/landing/FaqSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
@@ -47,6 +48,7 @@ export default function HomePage() {
         <PaybackCalculator />
         <TestimonialsSection />
         <AboutSection />
+        <BlogSection />
         <FaqSection />
         <FinalCtaSection />
       </main>

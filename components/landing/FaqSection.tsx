@@ -46,7 +46,7 @@ export const faqJsonLd = {
 
 export function FaqSection() {
   return (
-    <section id="preguntas" className="scroll-mt-16 bg-[#F8FAFC] py-20 lg:py-28">
+    <section id="preguntas" className="scroll-mt-16 bg-white py-20 lg:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <SectionTitle>Preguntas frecuentes</SectionTitle>
         <div className="border-b border-slate-300">

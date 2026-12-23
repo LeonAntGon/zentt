@@ -541,3 +541,11 @@
   opacity: 0.35;
   text-decoration: line-through;
 }
+
+/* Landing: únicas animaciones, y solo si el visitante no pidió menos movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-aviso { animation: aviso 700ms 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  [data-activa="true"] .reserva-dia { animation: reserva 900ms 350ms ease-out backwards; }
+}
+@keyframes aviso { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+@keyframes reserva { from { background-color: #fff; color: #0a2342; } }

@@ -1,11 +1,11 @@
 import { CtaButton } from "@/components/landing/CtaButton";
+import { Lugares } from "@/components/landing/Lugares";
 import { SectionTitle } from "@/components/landing/SectionTitle";
 import {
   CANTIDAD_PAGOS,
   GARANTIA,
   PLANES,
   TAMBIEN_LISTO,
-  TEXTO_LANZAMIENTO,
   TEXTO_PAGO_UNICO,
   formatPesos,
 } from "@/config/oferta";
@@ -20,10 +20,8 @@ export function ServicePricingSection() {
 
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div>
-            <p className="border-l-[3px] border-[#E09F4F] pl-4 text-base font-semibold leading-snug text-[#0A2342]">
-              {TEXTO_LANZAMIENTO}
-            </p>
-            <table className="mt-6 w-full border-collapse text-left">
+            <Lugares />
+            <table className="mt-7 w-full border-collapse text-left">
               <caption className="sr-only">Precio según la cantidad de alojamientos</caption>
               <thead className="sr-only">
                 <tr>
@@ -59,7 +57,7 @@ export function ServicePricingSection() {
             </div>
             <div>
               <h3 className="font-heading text-xl font-bold text-[#0A2342]">También te dejo listo</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-slate-800 marker:text-[#E09F4F]">
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-slate-800 marker:text-[#D98A3D]">
                 {TAMBIEN_LISTO.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

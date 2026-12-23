@@ -3,8 +3,10 @@
  *
  * Cuando sumes un cliente, cambiá solo CLIENTES_ACTUALES y publicá.
  */
-export const CUPO_TOTAL = 20;
+export const CUPO_TOTAL = 10;
 export const CLIENTES_ACTUALES = 4;
+/** Suba mínima de los precios al completarse el cupo. */
+export const SUBA_PORCENTAJE = 20;
 
 /** Lugares libres (nunca negativo, nunca más que el total). */
 export const LUGARES_RESTANTES = Math.min(
@@ -23,7 +25,7 @@ export const LUGARES_TEXTO: string | null =
 export const TEXTO_LANZAMIENTO =
   LUGARES_TEXTO === null
     ? `Los ${CUPO_TOTAL} lugares con precio de lanzamiento ya se completaron.`
-    : `Precio de lanzamiento para los primeros ${CUPO_TOTAL} clientes. ${LUGARES_TEXTO}. Después, el precio sube.`;
+    : `Precio de lanzamiento para los primeros ${CUPO_TOTAL} clientes. ${LUGARES_TEXTO}. Después, los precios suben un ${SUBA_PORCENTAJE}% o más.`;
 
 export type Plan = {
   /** Cantidad mínima de alojamientos del plan. */
