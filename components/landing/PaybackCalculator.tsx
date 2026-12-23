@@ -2,8 +2,7 @@
 
 import { useId, useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/landing/Reveal";
+import { SectionTitle } from "@/components/landing/SectionTitle";
 import { formatPesos, nochesParaPagar, planPara } from "@/config/oferta";
 
 const MAX_ALOJAMIENTOS = 99;
@@ -15,7 +14,7 @@ function formatPesosInput(raw: string): string {
 }
 
 const stepClass =
-  "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-2 border-slate-300 text-[#0A2342] transition-colors hover:border-[#184E77] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#184E77]/40";
+  "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-2 border-slate-500 text-[#0A2342] transition-colors hover:border-[#184E77] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#184E77]/40";
 
 /** "Se paga con X noches": cantidad de alojamientos + precio por noche. */
 export function PaybackCalculator() {
@@ -29,19 +28,14 @@ export function PaybackCalculator() {
   const plan = planPara(cantidad);
 
   return (
-    <section id="calculadora" className="scroll-mt-20 bg-[#F8FAFC] py-20 lg:py-28">
-      <div className="container mx-auto px-4 lg:px-8">
-        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <Badge variant="eyebrow" className="mb-4">
-            CALCULADORA
-          </Badge>
-          <h2 className="text-3xl font-bold leading-tight text-[#0A2342] md:text-4xl lg:text-5xl">
-            ¿Con cuántas noches se paga?
-          </h2>
-        </Reveal>
+    <section id="calculadora" className="scroll-mt-16 bg-white py-20 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <SectionTitle intro="Poné tus números y fijate.">
+          ¿Con cuántas noches se paga?
+        </SectionTitle>
 
-        <Reveal className="mx-auto max-w-xl">
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8">
+        <div>
+          <div>
             <p id={cantidadId} className="font-heading text-base font-bold text-[#0A2342]">
               ¿Cuántos alojamientos tenés?
             </p>
@@ -112,7 +106,7 @@ export function PaybackCalculator() {
               )}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

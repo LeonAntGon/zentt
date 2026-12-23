@@ -62,6 +62,7 @@ const nextConfig: NextConfig = {
     return headers;
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "ui.shadcn.com" },
       { protocol: "https", hostname: "images.unsplash.com" },

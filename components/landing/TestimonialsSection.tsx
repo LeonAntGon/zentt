@@ -1,6 +1,5 @@
 import { ArrowUpRight, BadgeCheck, Star } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/landing/Reveal";
+import { SectionTitle } from "@/components/landing/SectionTitle";
 import { perfil } from "@/config/perfil";
 
 type Review = {
@@ -58,22 +57,13 @@ function GoogleLogo() {
 
 export function TestimonialsSection() {
   return (
-    <section id="resenas" className="scroll-mt-20 bg-[#F8FAFC] py-20 lg:py-28">
-      <div className="container mx-auto px-4 lg:px-8">
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <Badge variant="eyebrow" className="mb-4">
-            RESEÑAS
-          </Badge>
-          <h2 className="mb-4 text-3xl font-bold leading-tight text-[#0A2342] md:text-4xl lg:text-5xl">
-            Lo que dicen mis clientes
-          </h2>
-          <p className="text-lg text-slate-700">
-            Opiniones reales publicadas en Google por personas con las que ya
-            trabajé.
-          </p>
-        </Reveal>
+    <section id="resenas" className="scroll-mt-16 bg-[#F8FAFC] py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionTitle intro="Opiniones reales publicadas en Google por personas con las que ya trabajé.">
+          Lo que dicen mis clientes
+        </SectionTitle>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((review, index) => (
             <figure
               key={review.name}
@@ -101,7 +91,7 @@ export function TestimonialsSection() {
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
                   aria-label={`Ver en Google la reseña de ${review.name}`}
-                  className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="-m-2.5 shrink-0 rounded-md p-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <GoogleLogo />
                 </a>

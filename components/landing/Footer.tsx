@@ -15,18 +15,18 @@ const Footer = () => (
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-        <Link href="/privacy" className="hover:text-foreground transition-colors">
+        <Link href="/privacy" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-foreground transition-colors">
           Privacidad
         </Link>
-        <Link href="/terms" className="hover:text-foreground transition-colors">
+        <Link href="/terms" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-foreground transition-colors">
           Términos
         </Link>
-        <Link href="/blog" className="hover:text-foreground transition-colors">
+        <Link href="/blog" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-foreground transition-colors">
           Blog
         </Link>
         <a
           href="mailto:leonarddevweb@gmail.com"
-          className="hover:text-foreground transition-colors"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-foreground transition-colors"
         >
           Contacto
         </a>
@@ -35,7 +35,7 @@ const Footer = () => (
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram de Zentt"
-          className="hover:text-foreground transition-colors"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-foreground transition-colors"
         >
           <InstagramIcon className="h-5 w-5" />
         </a>
