@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: isPreviewDeployment ? { index: false, follow: false } : undefined,
   title: "Zentt — Páginas de reservas directas para alojamientos",
   description:
-    "Te armo la página de reservas directas de tu alojamiento, conectada a WhatsApp y lista para la temporada. Pago único, llave en mano.",
+    "Te armo la web de reservas directas de tu alojamiento, conectada a WhatsApp. Pedí tu muestra gratis. Pago único, sin comisiones ni mensualidades.",
   alternates: {
     types: {
       "application/rss+xml": "/feed.xml",

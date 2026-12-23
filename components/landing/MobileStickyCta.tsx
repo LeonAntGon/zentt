@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
-import { cuposResumen } from "@/components/landing/CupoSemanal";
+import { CTA_TEXTO, WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
+import { LUGARES_TEXTO, PRECIO_DESDE, formatPesos } from "@/config/oferta";
 import { cn } from "@/lib/utils";
 
 /**
@@ -49,17 +49,18 @@ export function MobileStickyCta() {
       aria-hidden={!visible}
     >
       <a
-        href={waHref(WA_MESSAGES.demo)}
+        href={waHref(WA_MESSAGES.muestra)}
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={visible ? 0 : -1}
         className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-whatsapp font-heading text-base font-semibold text-[#06281A] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <WhatsAppIcon className="h-5 w-5" title="" />
-        Pedí tu demo por WhatsApp
+        {CTA_TEXTO}
       </a>
       <p className="mt-1.5 text-center text-xs font-medium text-[#0A2342]">
-        {cuposResumen()}
+        Desde {formatPesos(PRECIO_DESDE)}, pago único
+        {LUGARES_TEXTO ? `. ${LUGARES_TEXTO}` : null}
       </p>
     </div>
   );

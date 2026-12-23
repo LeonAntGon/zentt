@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
+import { PRECIO_DESDE, formatPesos } from "@/config/oferta";
 import { Button } from "@/components/ui/button";
 import { SaasVideoShowcase } from "@/components/landing/SaasVideoShowcase";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
+import { CTA_TEXTO, WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
 import { TrustStrip } from "@/components/landing/TrustStrip";
-import { CupoSemanal } from "@/components/landing/CupoSemanal";
+import { LaunchOffer } from "@/components/landing/LaunchOffer";
 
 export function AcmeHero() {
   // Con prefers-reduced-motion, <LandingMotion> quita el desplazamiento.
@@ -45,8 +46,8 @@ export function AcmeHero() {
             >
               Te armo la página de reservas de tu alojamiento: el huésped ve
               fechas y precios y te escribe por WhatsApp listo para reservar.
-              Lista antes de enero. Pago único, y pagás recién cuando está
-              terminada.
+              Pago único desde {formatPesos(PRECIO_DESDE)}, y pagás recién
+              cuando está online.
             </motion.p>
 
             <motion.div
@@ -60,12 +61,12 @@ export function AcmeHero() {
                 asChild
               >
                 <a
-                  href={waHref(WA_MESSAGES.demo)}
+                  href={waHref(WA_MESSAGES.muestra)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <WhatsAppIcon className="h-5 w-5" title="" />
-                  Pedí tu demo por WhatsApp
+                  {CTA_TEXTO}
                 </a>
               </Button>
             </motion.div>
@@ -75,7 +76,7 @@ export function AcmeHero() {
               {...enter(0.4)}
             >
               <TrustStrip />
-              <CupoSemanal variant="compact" />
+              <LaunchOffer className="max-w-xl text-center" />
             </motion.div>
 
             <motion.div className="mt-10 w-full sm:mt-12" {...enter(0.5)}>

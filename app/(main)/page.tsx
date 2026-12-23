@@ -22,7 +22,7 @@ import { plusJakarta } from "@/lib/fonts/plusJakarta";
 export const metadata: Metadata = {
   title: "Zentt — Páginas de reservas directas para alojamientos",
   description:
-    "Te armo la página de reservas directas de tu alojamiento, conectada a WhatsApp y lista para la temporada. Pago único, llave en mano.",
+    "Te armo la web de reservas directas de tu alojamiento, conectada a WhatsApp. Pedí tu muestra gratis. Pago único, sin comisiones ni mensualidades.",
   alternates: { canonical: "/" },
 };
 
@@ -47,7 +47,7 @@ export default function HomePage() {
       <Analytics />
       <LandingMotion>
         <Navbar />
-        {/* Hero → franja de confianza + cupos → video */}
+        {/* Hero → franja de confianza + precio de lanzamiento → video */}
         <AcmeHero />
         <IntegrationsMarquee />
         <ClientSitesSection />

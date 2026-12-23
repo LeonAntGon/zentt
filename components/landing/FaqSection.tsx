@@ -8,6 +8,13 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { DeliveryDaysPlaceholder } from "@/components/landing/DeliveryDaysPlaceholder";
 import { Reveal } from "@/components/landing/Reveal";
+import {
+  CANTIDAD_PAGOS,
+  GARANTIA,
+  PLANES,
+  TEXTO_PAGO_UNICO,
+  formatPesos,
+} from "@/config/oferta";
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -15,13 +22,13 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: (
       <>
         <DeliveryDaysPlaceholder /> días hábiles desde que me pasás fotos y
-        datos. Tomo 4 webs por semana.
+        datos.
       </>
     ),
   },
   {
     q: "¿Y si no me gusta?",
-    a: "No pagás nada hasta que esté terminada. Tenés 48 horas después de la entrega para pedir cambios; si no quedás conforme, no pagás.",
+    a: GARANTIA,
   },
   {
     q: "¿Y si no sé usar estas cosas?",
@@ -32,8 +39,12 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: "No. Podés seguir y sumar reservas directas; el calendario se sincroniza para evitar superposiciones.",
   },
   {
+    q: "¿Cuánto cuesta?",
+    a: `${PLANES.map((p) => `${p.etiqueta}: ${formatPesos(p.precio)}`).join(". ")}. Se paga en ${CANTIDAD_PAGOS} partes iguales. ${TEXTO_PAGO_UNICO}`,
+  },
+  {
     q: "¿Hay que pagar todos los meses?",
-    a: "No. Tu web se paga una sola vez. Lo único que vas a renovar cada tanto es el dominio, que es la dirección de tu página en internet.",
+    a: "No. Tu web se paga una sola vez y el primer año de dominio está incluido. Después, lo único que renovás es el dominio, que es la dirección de tu página en internet.",
   },
 ];
 

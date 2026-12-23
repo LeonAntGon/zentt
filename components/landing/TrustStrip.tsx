@@ -17,7 +17,7 @@ export function TrustStrip() {
     <ul className="flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] leading-snug text-[#334155] sm:gap-x-2.5">
       <li className="inline-flex items-center gap-1.5">
         <ShieldCheck size={17} className="shrink-0 text-[#059669]" aria-hidden />
-        Pagás cuando está terminada
+        Pagás cuando tu web está online
       </li>
 
       <Sep />

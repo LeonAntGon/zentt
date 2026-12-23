@@ -19,15 +19,15 @@ const featured: FeaturedSite[] = [
   {
     name: "Cabañas La Norita",
     niche: "Cabañas",
-    domain: "cabanaslanorita.com",
-    url: "https://cabanaslanorita.com",
+    domain: "cabañaslanorita.com",
+    url: "https://xn--cabaaslanorita-tnb.com",
     mobileImage: "/la-norita-mobile.png",
   },
   {
     name: "Cabañas Luz de Cielo",
     niche: "Cabañas",
     domain: "cabañasluzdecielo.com",
-    url: "https://www.xn--cabaasluzdecielo-9tb.com/",
+    url: "https://xn--cabaasluzdecielo-9tb.com",
     mobileImage: "/luz-de-cielo-mobile.png",
   },
   {

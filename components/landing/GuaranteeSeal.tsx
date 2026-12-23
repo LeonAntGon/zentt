@@ -1,8 +1,9 @@
 import { ShieldCheck } from "lucide-react";
+import { GARANTIA } from "@/config/oferta";
 import { cn } from "@/lib/utils";
 
 /**
- * Sello de garantía completo (tarjeta de precios). Texto aprobado: no editar.
+ * Sello de garantía. El texto sale de config/oferta.ts.
  * Verde esmeralda: #059669 en bordes e íconos, #ECFDF5 de fondo. La etiqueta
  * usa #047857 porque el texto blanco sobre #059669 no llega a AA.
  */
@@ -26,9 +27,7 @@ export function GuaranteeSeal({ className }: { className?: string }) {
           <ShieldCheck size={28} strokeWidth={2.2} />
         </span>
         <p className="text-sm leading-relaxed text-slate-800">
-          No pagás nada hasta que tu web esté terminada. Después de la entrega
-          tenés 48 horas para pedirme todos los cambios que quieras. Si no
-          quedás conforme, no pagás.
+          {GARANTIA}
         </p>
       </div>
     </div>

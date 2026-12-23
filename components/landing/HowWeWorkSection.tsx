@@ -7,7 +7,7 @@ import { Reveal } from "@/components/landing/Reveal";
 const steps = [
   "Me escribís y te muestro cómo quedaría tu web con tus fotos.",
   "Me pasás fotos, precios y datos de tu alojamiento; yo armo todo.",
-  "Te la entrego, tenés 48 horas para pedir cambios, y recién ahí pagás.",
+  "La publico y recién ahí hacés el primer pago. El segundo es al mes.",
 ];
 
 export function HowWeWorkSection() {

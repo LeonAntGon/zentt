@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
+import { CTA_TEXTO, WA_MESSAGES, waHref } from "@/components/landing/whatsapp";
 import { Reveal } from "@/components/landing/Reveal";
 
 /** CTA final. El id "empezar" lo usan los botones de precios y la barra fija. */
@@ -21,7 +21,7 @@ export function FinalCtaSection() {
               ¿Arrancamos con tu alojamiento?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-white/85">
-              Te muestro la demo, definimos los detalles y me encargo de dejarla
+              Te preparo la muestra, definimos los detalles y me encargo de dejarla
               andando: dominio, calendario y WhatsApp.
             </p>
             <Button
@@ -30,12 +30,12 @@ export function FinalCtaSection() {
               asChild
             >
               <a
-                href={waHref(WA_MESSAGES.demo)}
+                href={waHref(WA_MESSAGES.muestra)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon className="h-5 w-5 text-[#128C4A]" title="" />
-                Pedí tu demo por WhatsApp
+                {CTA_TEXTO}
               </a>
             </Button>
           </div>

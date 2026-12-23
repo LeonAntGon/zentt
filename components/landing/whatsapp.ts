@@ -14,10 +14,10 @@ export function waHref(message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-/** Mensajes de apertura por tipo de CTA. */
+/** Texto del único botón de acción de la landing. */
+export const CTA_TEXTO = "Pedí tu muestra gratis";
+
+/** Mensaje de apertura del CTA. */
 export const WA_MESSAGES = {
-  demo: "Hola, vi la web de Zentt y quiero ver la demo de la página de reservas para mi alojamiento.",
-  cupo: "Hola, quiero reservar mi cupo de la web de reservas directas (plan Temporada, pago único).",
-  presupuesto:
-    "Hola, tengo un complejo / varias unidades y quiero pedir un presupuesto a medida.",
+  muestra: "Hola, vi la web de Zentt y quiero pedir la muestra gratis para mi alojamiento.",
 } as const;
