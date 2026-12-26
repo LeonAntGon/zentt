@@ -1,68 +1,173 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { PhoneFrame } from "@/components/landing/PhoneFrame";
-import { SectionTitle } from "@/components/landing/SectionTitle";
+import { ArrowUpRight, ImageOff } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/landing/Reveal";
+import { Placeholder } from "@/components/landing/Placeholder";
 
-type Site = {
+type FeaturedSite = {
   name: string;
-  /** Dirección como la lee la gente (con ñ). */
+  niche: string;
   domain: string;
-  /** Dirección técnica (punycode si lleva ñ). */
-  url: string;
-  mobile: string;
+  /** null = todavía sin dirección pública: se muestra sin botón. */
+  url: string | null;
+  /** Captura real en celular (390 px de ancho). null = placeholder visible. */
+  mobileImage: string | null;
 };
 
-const sites: Site[] = [
-  { name: "Cabañas La Norita", domain: "cabañaslanorita.com", url: "https://xn--cabaaslanorita-tnb.com", mobile: "/landing/norita-movil.webp" },
-  { name: "Cabañas Luz de Cielo", domain: "cabañasluzdecielo.com", url: "https://xn--cabaasluzdecielo-9tb.com", mobile: "/landing/luz-movil.webp" },
-  { name: "La Guarida del Zorro", domain: "guaridadelzorro.com", url: "https://guaridadelzorro.com", mobile: "/landing/zorro-movil.webp" },
+/** Orden intencional: primero las cabañas. */
+const featured: FeaturedSite[] = [
+  {
+    name: "Cabañas La Norita",
+    niche: "Cabañas",
+    domain: "cabañaslanorita.com",
+    url: "https://xn--cabaaslanorita-tnb.com",
+    mobileImage: "/la-norita-mobile.png",
+  },
+  {
+    name: "Cabañas Luz de Cielo",
+    niche: "Cabañas",
+    domain: "cabañasluzdecielo.com",
+    url: "https://xn--cabaasluzdecielo-9tb.com",
+    mobileImage: "/luz-de-cielo-mobile.png",
+  },
+  {
+    name: "Guarida del Zorro",
+    niche: "Alojamiento",
+    domain: "guaridadelzorro.com",
+    url: "https://guaridadelzorro.com",
+    mobileImage: "/guarida-del-zorro-mobile.png",
+  },
 ];
 
-const linkClass =
-  "inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-[#184E77] underline decoration-[#D98A3D] decoration-2 underline-offset-[6px] group-hover:decoration-[#184E77]";
-const focusClass =
-  "group rounded-2xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-8 focus-visible:outline-[#184E77]";
+const alsoMade = {
+  name: "Inmo Nuevo",
+  niche: "inmobiliaria",
+  url: "https://inmonuevo.com.ar",
+  image: "/projects/inmonuevo.png",
+};
+
+function PhoneMockup({ site }: { site: FeaturedSite }) {
+  return (
+    <div className="relative mx-auto w-[240px] sm:w-[260px]">
+      {/* Marco del teléfono */}
+      <div className="rounded-[2.6rem] bg-[#0A2342] p-2.5 shadow-2xl shadow-[#0A2342]/25 ring-1 ring-black/10">
+        <div className="relative aspect-[9/16] overflow-hidden rounded-[2.1rem] bg-white">
+          {/* Isla / notch */}
+          <span
+            aria-hidden
+            className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0A2342]"
+          />
+          {site.mobileImage ? (
+            <Image
+              src={site.mobileImage}
+              alt={`Captura en celular del sitio de ${site.name}`}
+              fill
+              sizes="260px"
+              loading="lazy"
+              className="object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 border-4 border-dashed border-amber-400 bg-amber-50 px-6 text-center">
+              <ImageOff size={28} className="text-amber-800" aria-hidden />
+              <Placeholder className="text-xs">
+                Captura en celular de {site.domain}
+              </Placeholder>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ClientSitesSection() {
   return (
-    <section id="casos" className="scroll-mt-16 bg-[#F8FAFC] py-16 lg:py-24">
-      <div className="mx-auto max-w-6xl md:px-8">
-        <SectionTitle className="mx-auto px-5 text-center md:px-0" intro="Están publicadas y funcionando. Entrá, recorrelas y después escribime.">
-          Webs que ya hice
-        </SectionTitle>
-        {/* En celular se deslizan de costado; desde tablet van las tres juntas */}
-        <ul className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[14%] pb-6 md:mt-14 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-4 md:pb-0 lg:gap-16">
-          {sites.map((site) => (
-            <li key={site.domain} className="relative w-full shrink-0 snap-center">
-              <a href={site.url} target="_blank" rel="noopener noreferrer" className={`${focusClass} block text-center`}>
-                <PhoneFrame
-                  src={site.mobile}
-                  alt={`Web de ${site.name} en un celular`}
-                  sizes="(max-width: 767px) 72vw, 300px"
-                  className="mx-auto max-w-[290px] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-                />
-                <span className="mt-7 block font-heading text-xl font-bold text-[#0A2342]">{site.name}</span>
-                <span className={linkClass}>
-                  {site.domain}
-                  <ArrowUpRight size={18} aria-hidden />
-                  <span className="sr-only">(se abre en otra pestaña)</span>
-                </span>
-              </a>
-            </li>
+    <section
+      id="casos"
+      className="scroll-mt-20 bg-[#F8FAFC] py-20 lg:py-28"
+    >
+      <div className="container mx-auto px-4 lg:px-8">
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
+          <Badge variant="eyebrow" className="mb-4">
+            CASOS REALES
+          </Badge>
+          <h2 className="mb-4 text-3xl font-bold leading-tight text-[#0A2342] md:text-4xl lg:text-5xl">
+            Webs que ya hice
+          </h2>
+          <p className="text-lg text-slate-700">
+            Páginas publicadas y funcionando. Entrá, miralas y sacate las dudas
+            antes de escribirme.
+          </p>
+        </Reveal>
+
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
+          {featured.map((site, i) => (
+            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center sm:last:col-span-2 lg:last:col-span-1">
+              <PhoneMockup site={site} />
+              <div className="mt-6 text-center">
+                <p className="font-heading text-xl font-bold text-[#0A2342]">
+                  {site.name}
+                </p>
+                <p className="mt-0.5 text-sm text-slate-700">
+                  {site.niche} · {site.domain}
+                </p>
+              </div>
+              {site.url ? (
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ver sitio de ${site.name} (se abre en otra pestaña)`}
+                  className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-xl border-2 border-[#0A2342] px-5 font-heading text-sm font-semibold text-[#0A2342] transition-colors hover:bg-[#0A2342] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Ver sitio
+                  <ArrowUpRight size={16} aria-hidden />
+                </a>
+              ) : (
+                <p className="mt-4 inline-flex h-11 items-center rounded-xl border-2 border-dashed border-slate-300 px-5 font-heading text-sm font-semibold text-slate-700">
+                  Próximamente en línea
+                </p>
+              )}
+            </Reveal>
           ))}
-        </ul>
-        <a href="https://inmonuevo.com.ar" target="_blank" rel="noopener noreferrer" className={`${focusClass} mx-5 mt-10 flex items-center gap-5 rounded-none border-t border-slate-300 pt-8 md:mx-auto md:mt-16 md:max-w-xl`}>
-          <Image src="/landing/inmo-compu.webp" alt="" width={1600} height={1000} sizes="150px" className="h-auto w-[130px] shrink-0 rounded-lg ring-1 ring-slate-300 sm:w-[150px]" />
-          <span>
-            <span className="block text-base text-slate-700">También hice la web de una inmobiliaria</span>
-            <span className={linkClass}>
-              inmonuevo.com.ar
-              <ArrowUpRight size={18} aria-hidden />
-              <span className="sr-only">(se abre en otra pestaña)</span>
+        </div>
+
+        {/* También hice */}
+        <Reveal className="mx-auto mt-14 max-w-xl">
+          <a
+            href={alsoMade.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver sitio de ${alsoMade.name} (se abre en otra pestaña)`}
+            className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3 pr-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="relative aspect-[1329/639] w-28 shrink-0 overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
+              <Image
+                src={alsoMade.image}
+                alt=""
+                fill
+                sizes="112px"
+                loading="lazy"
+                className="object-cover object-top"
+              />
             </span>
-          </span>
-        </a>
+            <span className="min-w-0 flex-1 text-sm text-slate-800">
+              También hice:{" "}
+              <span className="font-semibold text-[#0A2342]">
+                {alsoMade.name}
+              </span>{" "}
+              ({alsoMade.niche})
+            </span>
+            <ArrowUpRight
+              size={18}
+              className="shrink-0 text-[#184E77] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden
+            />
+          </a>
+        </Reveal>
       </div>
     </section>
   );
 }
+
+export default ClientSitesSection;

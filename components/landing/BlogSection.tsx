@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SectionTitle } from "@/components/landing/SectionTitle";
+import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/landing/Reveal";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { getPublishedBlogsPage, isTestPost } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog";
@@ -22,21 +23,29 @@ export async function BlogSection() {
   if (posts.length === 0) return null;
 
   return (
-    <section id="blog" aria-labelledby="blog-titulo" className="scroll-mt-16 bg-[#F8FAFC] py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionTitle id="blog-titulo" intro="Notas cortas y prácticas para anfitriones de cabañas, departamentos y complejos.">
-          Ideas para conseguir más reservas directas
-        </SectionTitle>
+    <section id="blog" aria-labelledby="blog-titulo" className="scroll-mt-20 bg-white py-20 lg:py-28">
+      <div className="container mx-auto px-4 lg:px-8">
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+          <Badge variant="eyebrow" className="mb-4">
+            BLOG
+          </Badge>
+          <h2 id="blog-titulo" className="mb-4 text-3xl font-bold leading-tight text-[#0A2342] md:text-4xl lg:text-5xl">
+            Ideas para conseguir más reservas directas
+          </h2>
+          <p className="text-lg text-slate-700">
+            Notas cortas y prácticas para anfitriones de cabañas, departamentos y complejos.
+          </p>
+        </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <div key={post._id} className="h-full">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post, index) => (
+            <Reveal key={post._id} delay={index * 0.08} className="h-full">
               <BlogCard post={post} />
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 text-center">
           <Link
             href="/blog"
             className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#184E77] px-7 text-base font-semibold text-white transition-colors hover:bg-[#0A2342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

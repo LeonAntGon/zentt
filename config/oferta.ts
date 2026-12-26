@@ -22,11 +22,6 @@ export const LUGARES_TEXTO: string | null =
       ? "Queda 1 lugar"
       : `Quedan ${LUGARES_RESTANTES} lugares`;
 
-export const TEXTO_LANZAMIENTO =
-  LUGARES_TEXTO === null
-    ? `Los ${CUPO_TOTAL} lugares con precio de lanzamiento ya se completaron.`
-    : `Precio de lanzamiento para los primeros ${CUPO_TOTAL} clientes. ${LUGARES_TEXTO}. Después, los precios suben un ${SUBA_PORCENTAJE}% o más.`;
-
 export type Plan = {
   /** Cantidad mínima de alojamientos del plan. */
   desde: number;
