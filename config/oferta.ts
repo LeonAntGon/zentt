@@ -4,7 +4,7 @@
  * Cuando sumes un cliente, cambiá solo CLIENTES_ACTUALES y publicá.
  */
 export const CUPO_TOTAL = 10;
-export const CLIENTES_ACTUALES = 4;
+export const CLIENTES_ACTUALES = 5;
 /** Suba mínima de los precios al completarse el cupo. */
 export const SUBA_PORCENTAJE = 20;
 
