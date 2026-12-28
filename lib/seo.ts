@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 /** Imagen OG por defecto (1200x630). Vive en public/assets. */
 export const DEFAULT_OG_IMAGE = {
-  url: "/assets/zentt-og-argentina.jpg",
+  url: "/assets/zentt-og.jpg",
   width: 1200,
   height: 630,
-  alt: "Zentt",
+  alt: "Zentt. Tu web de reservas, lista en 4 días.",
 } as const;
 
 export const SITE_NAME = "Zentt";

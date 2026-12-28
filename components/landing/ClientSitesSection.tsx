@@ -31,6 +31,13 @@ const featured: FeaturedSite[] = [
     mobileImage: "/luz-de-cielo-mobile.png",
   },
   {
+    name: "Estancia Chimpa",
+    niche: "Casa de campo",
+    domain: "estanciachimpa.com",
+    url: "https://estanciachimpa.com",
+    mobileImage: "/estancia-chimpa-mobile.png",
+  },
+  {
     name: "Guarida del Zorro",
     niche: "Alojamiento",
     domain: "guaridadelzorro.com",
@@ -100,9 +107,9 @@ export function ClientSitesSection() {
           </p>
         </Reveal>
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10 xl:max-w-6xl xl:grid-cols-4 xl:gap-8">
           {featured.map((site, i) => (
-            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center sm:last:col-span-2 lg:last:col-span-1">
+            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center">
               <PhoneMockup site={site} />
               <div className="mt-6 text-center">
                 <p className="font-heading text-xl font-bold text-[#0A2342]">
