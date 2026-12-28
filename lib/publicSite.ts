@@ -11,6 +11,8 @@ const EXTERNAL_SITES: Record<string, string> = {
   // Dominio de muestra hasta que el cliente lo compre; la web real hoy está
   // en caba-as-luz-de-cielo.vercel.app.
   luzdecielo: "cabanasluzdecielo.com",
+  // Provisorio hasta que tenga dominio propio.
+  estanciachimpa: "estancia-chimpa.leotuc.workers.dev",
 };
 
 function externalHost(slug?: string | null, customDomain?: string | null): string {
