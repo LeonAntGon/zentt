@@ -1,50 +1,16 @@
 import Image from "next/image";
 import { ArrowUpRight, ImageOff } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { Reveal } from "@/components/landing/Reveal";
 import { Placeholder } from "@/components/landing/Placeholder";
-
-type FeaturedSite = {
-  name: string;
-  niche: string;
-  domain: string;
-  /** null = todavía sin dirección pública: se muestra sin botón. */
-  url: string | null;
-  /** Captura real en celular (390 px de ancho). null = placeholder visible. */
-  mobileImage: string | null;
-};
-
-/** Orden intencional: primero las cabañas. */
-const featured: FeaturedSite[] = [
-  {
-    name: "Cabañas La Norita",
-    niche: "Cabañas",
-    domain: "cabañaslanorita.com",
-    url: "https://xn--cabaaslanorita-tnb.com",
-    mobileImage: "/la-norita-mobile.png",
-  },
-  {
-    name: "Cabañas Luz de Cielo",
-    niche: "Cabañas",
-    domain: "cabañasluzdecielo.com",
-    url: "https://xn--cabaasluzdecielo-9tb.com",
-    mobileImage: "/luz-de-cielo-mobile.png",
-  },
-  {
-    name: "Estancia Chimpa",
-    niche: "Casa de campo",
-    domain: "estanciachimpa.com",
-    url: "https://estanciachimpa.com",
-    mobileImage: "/estancia-chimpa-mobile.png",
-  },
-  {
-    name: "Guarida del Zorro",
-    niche: "Alojamiento",
-    domain: "guaridadelzorro.com",
-    url: "https://guaridadelzorro.com",
-    mobileImage: "/guarida-del-zorro-mobile.png",
-  },
-];
+import {
+  CAPTURA_ALTO,
+  CAPTURA_ANCHO,
+  clientes,
+  seguidoresTotal,
+  type Cliente,
+} from "@/config/clientes";
 
 const alsoMade = {
   name: "Inmo Nuevo",
@@ -53,28 +19,64 @@ const alsoMade = {
   image: "/projects/inmonuevo.png",
 };
 
-function PhoneMockup({ site }: { site: FeaturedSite }) {
+/** Hora, recorte, señal y batería. Decorativa: la captura empieza debajo. */
+function StatusBar({ barra }: { barra: Cliente["barra"] }) {
   return (
-    <div className="relative mx-auto w-[240px] sm:w-[260px]">
-      {/* Marco del teléfono */}
-      <div className="rounded-[2.6rem] bg-[#0A2342] p-2.5 shadow-2xl shadow-[#0A2342]/25 ring-1 ring-black/10">
-        <div className="relative aspect-[9/16] overflow-hidden rounded-[2.1rem] bg-white">
-          {/* Isla / notch */}
-          <span
-            aria-hidden
-            className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0A2342]"
+    <div
+      aria-hidden
+      className={`relative flex h-9 shrink-0 items-center justify-between pl-6 pr-5 ${
+        barra.iconos === "claros" ? "text-white" : "text-[#111418]"
+      }`}
+      style={{ backgroundColor: barra.fondo }}
+    >
+      <span className="font-body text-xs font-semibold leading-none tabular-nums">
+        9:41
+      </span>
+      <span className="absolute left-1/2 top-1/2 h-5 w-[72px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#08090b]" />
+      <span className="flex items-center gap-1.5">
+        <svg viewBox="0 0 16 11" fill="currentColor" className="h-2.5 w-auto">
+          <rect x="0" y="7" width="3" height="4" rx="0.8" />
+          <rect x="4.3" y="5" width="3" height="6" rx="0.8" />
+          <rect x="8.6" y="2.5" width="3" height="8.5" rx="0.8" />
+          <rect x="12.9" y="0" width="3" height="11" rx="0.8" />
+        </svg>
+        <svg viewBox="0 0 25 12" fill="none" className="h-[11px] w-auto">
+          <rect
+            x="0.5"
+            y="0.5"
+            width="21"
+            height="11"
+            rx="3.2"
+            stroke="currentColor"
+            strokeOpacity="0.45"
           />
-          {site.mobileImage ? (
+          <rect x="2" y="2" width="18" height="8" rx="1.9" fill="currentColor" />
+          <path d="M23 4v4c.9-.3 1.5-1.1 1.5-2S23.9 4.3 23 4z" fill="currentColor" fillOpacity="0.5" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
+function PhoneMockup({ site }: { site: Cliente }) {
+  return (
+    <div className="mx-auto w-full max-w-[260px]">
+      {/* Marco: borde fino casi negro, con un reflejo suave en el canto */}
+      <div className="rounded-[2.5rem] bg-gradient-to-br from-[#3a3d43] via-[#0c0d10] to-[#26282d] p-[5px] shadow-[0_18px_40px_-14px_rgba(10,35,66,0.35),inset_0_0_0_1px_rgba(255,255,255,0.16)]">
+        <div className="flex aspect-[390/844] flex-col overflow-hidden rounded-[2.2rem] bg-white">
+          <StatusBar barra={site.barra} />
+          {site.captura ? (
             <Image
-              src={site.mobileImage}
-              alt={`Captura en celular del sitio de ${site.name}`}
-              fill
+              src={site.captura.src}
+              alt={site.captura.alt}
+              width={CAPTURA_ANCHO}
+              height={CAPTURA_ALTO}
               sizes="260px"
               loading="lazy"
-              className="object-cover object-top"
+              className="min-h-0 w-full flex-1 object-cover object-top"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-3 border-4 border-dashed border-amber-400 bg-amber-50 px-6 text-center">
+            <div className="flex w-full flex-1 flex-col items-center justify-center gap-3 border-4 border-dashed border-amber-400 bg-amber-50 px-6 text-center">
               <ImageOff size={28} className="text-amber-800" aria-hidden />
               <Placeholder className="text-xs">
                 Captura en celular de {site.domain}
@@ -107,9 +109,14 @@ export function ClientSitesSection() {
           </p>
         </Reveal>
 
-        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10 xl:max-w-6xl xl:grid-cols-4 xl:gap-8">
-          {featured.map((site, i) => (
-            <Reveal key={site.domain} delay={i * 0.08} className="flex flex-col items-center">
+        {/* En celular se desliza de costado (el scroll queda dentro de la fila); desde sm es grilla */}
+        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 pb-8 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-2xl sm:grid-cols-2 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0 xl:max-w-6xl xl:grid-cols-4 xl:gap-8 [&::-webkit-scrollbar]:hidden">
+          {clientes.map((site, i) => (
+            <Reveal
+              key={site.domain}
+              delay={i * 0.08}
+              className="flex w-[72vw] max-w-[280px] shrink-0 snap-start flex-col items-center sm:w-auto sm:max-w-none"
+            >
               <PhoneMockup site={site} />
               <div className="mt-6 text-center">
                 <p className="font-heading text-xl font-bold text-[#0A2342]">
@@ -118,6 +125,16 @@ export function ClientSitesSection() {
                 <p className="mt-0.5 text-sm text-slate-700">
                   {site.niche} · {site.domain}
                 </p>
+                <a
+                  href={site.instagram.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${site.instagram.seguidores} seguidores en el Instagram de ${site.name} (se abre en otra pestaña)`}
+                  className="mt-1 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] text-slate-700 underline-offset-4 transition-colors hover:text-[#0A2342] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <InstagramIcon className="h-3.5 w-3.5" />
+                  {site.instagram.seguidores} seguidores
+                </a>
               </div>
               {site.url ? (
                 <a
@@ -139,8 +156,16 @@ export function ClientSitesSection() {
           ))}
         </div>
 
+        {/* Línea de confianza */}
+        <Reveal className="mx-auto mt-6 max-w-2xl text-center sm:mt-14">
+          <p className="text-balance font-heading text-lg font-semibold text-[#0A2342]">
+            Alojamientos con más de {seguidoresTotal} seguidores en Instagram ya
+            tienen su web hecha por mí.
+          </p>
+        </Reveal>
+
         {/* También hice */}
-        <Reveal className="mx-auto mt-14 max-w-xl">
+        <Reveal className="mx-auto mt-8 max-w-xl">
           <a
             href={alsoMade.url}
             target="_blank"
